@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>재고현황 · Lako</title>
+  <link rel="icon" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-menu="inventory" data-page="inventory">
+  <div class="frame">
+    <!-- 왼쪽 메뉴, 위쪽 검색줄, 하위 메뉴는 js/layout.js 에서 그립니다 -->
+    <nav class="sidebar" aria-label="메뉴" data-sidebar></nav>
+
+    <div class="content">
+      <header class="topbar" data-topbar></header>
+
+      <main class="main">
+        <div class="page-head">
+          <div>
+            <nav class="subnav" data-subnav></nav>
+            <h1>재고현황</h1>
+            <p>12월 23일 13:02 기준 · 이천 물류센터 · 예측은 최근 10주와 작년 같은 시기 판매로 계산</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn" type="button">엑셀 다운로드</button>
+          </div>
+        </div>
+
+        <section class="summary" aria-label="요약">
+          <article class="card card--sky">
+            <div class="card__head">
+              <span>판매 중인 상품</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+              </span>
+            </div>
+            <p class="card__value">312<small> 개</small></p>
+          </article>
+          <article class="card card--mint">
+            <div class="card__head">
+              <span>재고 충분</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+              </span>
+            </div>
+            <p class="card__value">305<small> 개 · 98%</small></p>
+          </article>
+          <article class="card card--lavender">
+            <div class="card__head">
+              <span>지금 품절</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>
+              </span>
+            </div>
+            <p class="card__value">2<small> 개 상품</small></p>
+          </article>
+          <article class="card card--cream">
+            <div class="card__head">
+              <span>14일 안에 품절 예상</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+            </div>
+            <p class="card__value">5<small> 개 상품</small></p>
+          </article>
+        </section>
+
+        <form class="filter" aria-label="검색 조건" role="search" data-filter-form>
+          <label class="filter__search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7079" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input type="search" aria-label="상품명, 옵션, 상품코드" placeholder="상품명, 옵션, 상품코드">
+          </label>
+          <select class="filter__select" aria-label="공급처">
+            <option>공급처 · 전체 5</option>
+            <option>한빛제지</option>
+            <option>가람문구</option>
+            <option>다온상사</option>
+            <option>온담페이퍼</option>
+            <option>새봄팬시</option>
+          </select>
+          <select class="filter__select" aria-label="물류센터">
+            <option>전체 창고</option>
+            <option selected>이천 물류센터</option>
+            <option>김포 물류센터</option>
+          </select>
+          <select class="filter__select" aria-label="상태">
+            <option>상태 · 전체</option>
+            <option>지금 품절</option>
+            <option>품절 임박</option>
+            <option>정상</option>
+          </select>
+          <button class="filter__submit" type="submit">검색</button>
+        </form>
+
+        <div class="columns">
+          <div class="columns__main">
+            <section class="panel" aria-label="재고 목록">
+              <div class="panel__head">
+                <div class="tabs" role="tablist" aria-label="보기">
+                  <button class="tab" type="button" role="tab" aria-selected="true" data-filter="확인 필요">확인 필요 7</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-filter="정상" tabindex="-1">정상 305</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-filter="전체" tabindex="-1">전체 312</button>
+                </div>
+                <span class="caption">품절 임박 순</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <colgroup><col style="width: 33%"><col style="width: 9%"><col style="width: 14%"><col style="width: 14%"><col style="width: 14%"><col style="width: 16%"></colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col">상품 · 옵션</th>
+                      <th class="num" scope="col">현재고</th>
+                      <th class="num" scope="col">입고 예정</th>
+                      <th class="num" scope="col">30일 예상 판매</th>
+                      <th scope="col">품절 예상</th>
+                      <th class="num" scope="col">발주 권장 수량</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-group="확인 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">MT</span><div><span class="table__title">마스킹테이프 · 파스텔 5종</span><span class="table__desc">MT-PS5</span></div></div></td>
+                      <td class="num">0</td>
+                      <td class="num"><span class="muted">없음</span></td>
+                      <td class="num">80</td>
+                      <td><span class="badge badge--red">지금 품절</span></td>
+                      <td class="num"><b>90개</b></td>
+                    </tr>
+                    <tr data-group="확인 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">ST</span><div><span class="table__title">다이어리 스티커 팩 · 겨울</span><span class="table__desc">ST-WT</span></div></div></td>
+                      <td class="num">0</td>
+                      <td class="num">40 <span class="muted">· 12/26</span></td>
+                      <td class="num">45</td>
+                      <td><span class="badge badge--red">지금 품절</span></td>
+                      <td class="num"><b>20개</b></td>
+                    </tr>
+                    <tr data-group="확인 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">GP</span><div><span class="table__title">젤펜 0.5 · 블랙 10입</span><span class="table__desc">GP05-BK10</span></div></div></td>
+                      <td class="num">11</td>
+                      <td class="num">50 <span class="muted">· 12/24</span></td>
+                      <td class="num">240</td>
+                      <td><span class="badge badge--red">12/30 · 7일 뒤</span></td>
+                      <td class="num"><b>220개</b></td>
+                    </tr>
+                    <tr class="is-selected" data-group="확인 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">DP</span><div><span class="table__title">2027 데스크 플래너 · 네이비</span><span class="table__desc">DP27-NV</span></div></div></td>
+                      <td class="num">7</td>
+                      <td class="num">30 <span class="muted">· 12/24</span></td>
+                      <td class="num">90</td>
+                      <td><span class="badge badge--red">1/1 · 9일 뒤</span></td>
+                      <td class="num"><b>70개</b></td>
+                    </tr>
+                    <tr data-group="확인 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">DP</span><div><span class="table__title">2027 데스크 플래너 · 크림</span><span class="table__desc">DP27-CR</span></div></div></td>
+                      <td class="num">5</td>
+                      <td class="num">20 <span class="muted">· 12/24</span></td>
+                      <td class="num">60</td>
+                      <td><span class="badge badge--red">1/1 · 9일 뒤</span></td>
+                      <td class="num"><b>50개</b></td>
+                    </tr>
+                    <tr data-group="확인 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">SN</span><div><span class="table__title">스프링 노트 A5 · 모눈</span><span class="table__desc">SN-A5G</span></div></div></td>
+                      <td class="num">9</td>
+                      <td class="num">30 <span class="muted">· 오늘</span></td>
+                      <td class="num">100</td>
+                      <td><span class="badge badge--red">1/1 · 9일 뒤</span></td>
+                      <td class="num"><b>80개</b></td>
+                    </tr>
+                    <tr data-group="확인 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">HL</span><div><span class="table__title">형광펜 · 5색 세트</span><span class="table__desc">HL-5C</span></div></div></td>
+                      <td class="num">2</td>
+                      <td class="num">20 <span class="muted">· 오늘</span></td>
+                      <td class="num">45</td>
+                      <td><span class="badge badge--red">1/4 · 12일 뒤</span></td>
+                      <td class="num"><b>40개</b></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="panel__foot">
+                <span>재고가 충분한 305개 상품은 접어뒀어요</span>
+                <button class="text-button" type="button">펼치기</button>
+              </div>
+            </section>
+          </div>
+          <aside class="aside" aria-label="상세">
+            <div class="media">
+              <span class="initial initial--large" aria-hidden="true">DP</span>
+              <div>
+                <h2>2027 데스크 플래너 · 네이비</h2>
+                <p class="aside__desc">DP27-NV · 한빛제지 · 주문 후 5일</p>
+              </div>
+            </div>
+            <figure class="chart">
+              <svg viewBox="0 0 300 140" width="100%" role="img" aria-label="주별 판매량. 10주 전 14개에서 지난주 29개로 늘었고 앞으로 4주는 31개, 24개, 18개, 16개로 예상돼요"><line x1="8" y1="118" x2="292" y2="118" stroke="#E3E6EB"/><line x1="201" y1="12" x2="201" y2="118" stroke="#C9CED6" stroke-dasharray="3 3"/><polygon points="201,34 222,16 243,31 264,48 285,51 285,92 264,83 243,66 222,40 201,34" fill="#E8F0FF"/><polyline points="12,77 33,69 54,72 75,63 96,66 117,54 138,57 159,43 180,48 201,34" fill="none" stroke="#111318" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><polyline points="201,34 222,28 243,48 264,66 285,72" fill="none" stroke="#3A63F3" stroke-width="2.2" stroke-dasharray="5 4" stroke-linejoin="round" stroke-linecap="round"/><text x="12" y="134" font-size="10" fill="#6B7079">10주 전</text><text x="201" y="134" font-size="10" fill="#6B7079" text-anchor="middle">이번 주</text><text x="288" y="134" font-size="10" fill="#6B7079" text-anchor="end">4주 뒤</text></svg>
+              <figcaption class="legend"><span>━ 실제 판매</span><span class="is-blue-dark">┅ 예측과 예상 범위</span></figcaption>
+            </figure>
+            <div class="stack stack--8">
+              <h3>발주 권장 수량</h3>
+              <div class="fact"><span>30일 예상 판매</span><b>90</b></div>
+              <div class="fact"><span>안전재고</span><b>+ 15</b></div>
+              <div class="fact"><span>현재고</span><b>− 7</b></div>
+              <div class="fact"><span>입고 예정</span><b>− 30</b></div>
+              <div class="fact"><span>10개 단위로 올림</span><b class="is-blue">70개</b></div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

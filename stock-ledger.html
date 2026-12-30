@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>재고 수불부 · Lako</title>
+  <link rel="icon" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-menu="inventory" data-page="stock-ledger">
+  <div class="frame">
+    <!-- 왼쪽 메뉴, 위쪽 검색줄, 하위 메뉴는 js/layout.js 에서 그립니다 -->
+    <nav class="sidebar" aria-label="메뉴" data-sidebar></nav>
+
+    <div class="content">
+      <header class="topbar" data-topbar></header>
+
+      <main class="main">
+        <div class="page-head">
+          <div>
+            <nav class="subnav" data-subnav></nav>
+            <h1>재고 수불부</h1>
+            <p>기초 + 입고 − 출고 ± 조정 = 기말 · 12월 1일 ~ 23일</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn" type="button">인쇄</button>
+            <button class="btn" type="button">엑셀 다운로드</button>
+          </div>
+        </div>
+
+        <section class="summary" aria-label="요약">
+          <article class="card card--sky">
+            <div class="card__head">
+              <span>기초 재고</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>
+              </span>
+            </div>
+            <p class="card__value">142<small> 개 · 12/1</small></p>
+          </article>
+          <article class="card card--mint">
+            <div class="card__head">
+              <span>입고와 출고</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l5 5v5H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+              </span>
+            </div>
+            <p class="card__value">−105<small> 개 · +440 −545</small></p>
+          </article>
+          <article class="card card--lavender">
+            <div class="card__head">
+              <span>조정</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
+              </span>
+            </div>
+            <p class="card__value">−3<small> 개 · 2건</small></p>
+          </article>
+          <article class="card card--cream">
+            <div class="card__head">
+              <span>기말 재고</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              </span>
+            </div>
+            <p class="card__value">34<small> 개 · 12/23</small></p>
+          </article>
+        </section>
+
+        <form class="filter" aria-label="검색 조건" role="search" data-filter-form>
+          <label class="filter__search filter__search--long">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7079" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input type="search" aria-label="상품명, 상품코드" placeholder="상품명, 상품코드">
+          </label>
+          <select class="filter__select filter__select--narrow" aria-label="기간" data-period>
+            <option value="0">오늘</option>
+            <option value="1">어제</option>
+            <option value="3">최근 3일</option>
+            <option value="7">최근 일주일</option>
+            <option value="30">최근 한 달</option>
+            <option value="c" selected>사용자 지정</option>
+          </select>
+          <div class="filter__period" role="group" aria-label="조회 기간">
+            <input type="date" aria-label="시작일" value="2026-12-01" max="2026-12-23">
+            <span class="muted">~</span>
+            <input type="date" aria-label="종료일" value="2026-12-23" min="2026-12-01">
+          </div>
+          <select class="filter__select" aria-label="물류센터">
+            <option>전체 창고</option>
+            <option selected>이천 물류센터</option>
+            <option>김포 물류센터</option>
+          </select>
+          <select class="filter__select" aria-label="공급처">
+            <option>공급처 · 전체 5</option>
+            <option>한빛제지</option>
+            <option>가람문구</option>
+            <option>다온상사</option>
+            <option>온담페이퍼</option>
+            <option>새봄팬시</option>
+          </select>
+          <button class="filter__submit" type="submit">조회</button>
+        </form>
+
+        <div class="columns">
+          <div class="columns__main">
+            <section class="panel" aria-label="재고 수불부">
+              <div class="panel__head">
+                <div class="tabs" role="tablist" aria-label="보기">
+                  <button class="tab" type="button" role="tab" aria-selected="true" data-filter="확인 필요">확인 필요 7</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-filter="조정 있음" tabindex="-1">조정 있음 2</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-filter="전체" tabindex="-1">전체 312</button>
+                </div>
+                <span class="caption">재고현황과 같은 상품</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <colgroup><col style="width: 40%"><col style="width: 12%"><col style="width: 12%"><col style="width: 12%"><col style="width: 12%"><col style="width: 12%"></colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col">상품 · 옵션</th>
+                      <th class="num" scope="col">기초</th>
+                      <th class="num" scope="col">입고</th>
+                      <th class="num" scope="col">출고</th>
+                      <th class="num" scope="col">조정</th>
+                      <th class="num" scope="col">기말</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="is-selected" data-group="확인 필요,조정 있음,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">GP</span><div><span class="table__title">젤펜 0.5 · 블랙 10입</span><span class="table__desc">GP05-BK10</span></div></div></td>
+                      <td class="num">36</td>
+                      <td class="num">180</td>
+                      <td class="num">203</td>
+                      <td class="num"><b class="is-danger">−2</b></td>
+                      <td class="num"><b>11</b></td>
+                    </tr>
+                    <tr data-group="확인 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">DP</span><div><span class="table__title">2027 데스크 플래너 · 네이비</span><span class="table__desc">DP27-NV</span></div></div></td>
+                      <td class="num">22</td>
+                      <td class="num">60</td>
+                      <td class="num">75</td>
+                      <td class="num">0</td>
+                      <td class="num"><b>7</b></td>
+                    </tr>
+                    <tr data-group="확인 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">DP</span><div><span class="table__title">2027 데스크 플래너 · 크림</span><span class="table__desc">DP27-CR</span></div></div></td>
+                      <td class="num">14</td>
+                      <td class="num">40</td>
+                      <td class="num">49</td>
+                      <td class="num">0</td>
+                      <td class="num"><b>5</b></td>
+                    </tr>
+                    <tr data-group="확인 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">SN</span><div><span class="table__title">스프링 노트 A5 · 모눈</span><span class="table__desc">SN-A5G</span></div></div></td>
+                      <td class="num">12</td>
+                      <td class="num">80</td>
+                      <td class="num">83</td>
+                      <td class="num">0</td>
+                      <td class="num"><b>9</b></td>
+                    </tr>
+                    <tr data-group="확인 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">MT</span><div><span class="table__title">마스킹테이프 · 파스텔 5종</span><span class="table__desc">MT-PS5</span></div></div></td>
+                      <td class="num">18</td>
+                      <td class="num">50</td>
+                      <td class="num">68</td>
+                      <td class="num">0</td>
+                      <td class="num"><b>0</b></td>
+                    </tr>
+                    <tr data-group="확인 필요,조정 있음,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">HL</span><div><span class="table__title">형광펜 · 5색 세트</span><span class="table__desc">HL-5C</span></div></div></td>
+                      <td class="num">9</td>
+                      <td class="num">30</td>
+                      <td class="num">36</td>
+                      <td class="num"><b class="is-danger">−1</b></td>
+                      <td class="num"><b>2</b></td>
+                    </tr>
+                    <tr data-group="확인 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">ST</span><div><span class="table__title">다이어리 스티커 팩 · 겨울</span><span class="table__desc">ST-WT</span></div></div></td>
+                      <td class="num">31</td>
+                      <td class="num">0</td>
+                      <td class="num">31</td>
+                      <td class="num">0</td>
+                      <td class="num"><b>0</b></td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td>합계</td>
+                      <td class="num">142</td>
+                      <td class="num">440</td>
+                      <td class="num">545</td>
+                      <td class="num">−3</td>
+                      <td class="num">34</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </section>
+            <section class="note note--action" aria-label="회계 연결">
+              <span class="stack stack--3">
+                <b class="bold">11월 수불부와 회계 장부가 <b class="is-danger">₩1,240,000</b> 달라요</b>
+                <span class="dim">수불부 ₩43,310,000 · 장부(146 상품) ₩44,550,000</span>
+              </span>
+              <a class="btn btn--small" href="closing.html">월마감에서 확인</a>
+            </section>
+          </div>
+          <aside class="aside" aria-label="상세">
+            <div class="media">
+              <span class="initial initial--large" aria-hidden="true">GP</span>
+              <div>
+                <h2>젤펜 0.5 · 블랙 10입</h2>
+                <p class="aside__desc">GP05-BK10 · 가람문구</p>
+              </div>
+            </div>
+            <div class="stack stack--10">
+              <h3>12월 움직임</h3>
+              <ol class="timeline">
+                <li class="timeline__item"><span class="timeline__dot timeline__dot--now" aria-hidden="true"></span><span class="timeline__text"><span>12/22~12/23 출고 −63</span><span class="muted nowrap">11</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot timeline__dot--now" aria-hidden="true"></span><span class="timeline__text"><span>12/22 입고 +60 · 가람문구</span><span class="muted nowrap">74</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot timeline__dot--problem" aria-hidden="true"></span><span class="timeline__text"><span class="is-danger bold">12/18 실사 조정 −2 · 파손</span><span class="muted nowrap">14</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot timeline__dot--now" aria-hidden="true"></span><span class="timeline__text"><span>12/2~12/17 출고 −140</span><span class="muted nowrap">16</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot timeline__dot--now" aria-hidden="true"></span><span class="timeline__text"><span>12/2 입고 +120 · 가람문구</span><span class="muted nowrap">156</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot" aria-hidden="true"></span><span class="timeline__text"><span>12/1 기초</span><span class="muted nowrap">36</span></span></li>
+              </ol>
+            </div>
+            <div class="btn-row"><a class="btn" href="inbound.html">입고 내역</a></div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

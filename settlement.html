@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>판매처 정산 · Lako</title>
+  <link rel="icon" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-menu="accounting" data-page="settlement">
+  <div class="frame">
+    <!-- 왼쪽 메뉴, 위쪽 검색줄, 하위 메뉴는 js/layout.js 에서 그립니다 -->
+    <nav class="sidebar" aria-label="메뉴" data-sidebar></nav>
+
+    <div class="content">
+      <header class="topbar" data-topbar></header>
+
+      <main class="main">
+        <div class="page-head">
+          <div>
+            <nav class="subnav" data-subnav></nav>
+            <h1>판매처 정산</h1>
+            <p>2026년 11월 · 장부의 매출과 실제 입금을 맞춰봐요</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn" type="button">정산서 올리기</button>
+            <a class="btn btn--primary" href="voucher.html">수수료 전표 만들기</a>
+          </div>
+        </div>
+
+        <section class="summary" aria-label="요약">
+          <article class="card card--sky">
+            <div class="card__head">
+              <span>받을 금액</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l4 11 4-11 4 11 4-11M3 11h18"/></svg>
+              </span>
+            </div>
+            <p class="card__value card__value--long">113,600,000<small> 원</small></p>
+          </article>
+          <article class="card card--mint">
+            <div class="card__head">
+              <span>입금액</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+              </span>
+            </div>
+            <p class="card__value card__value--long">113,513,600<small> 원</small></p>
+          </article>
+          <article class="card card--lavender">
+            <div class="card__head">
+              <span>차이 있는 판매처</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>
+              </span>
+            </div>
+            <p class="card__value">1<small> 곳</small></p>
+          </article>
+          <article class="card card--cream">
+            <div class="card__head">
+              <span>맞춰볼 차이</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+            </div>
+            <p class="card__value">86,400<small> 원 · 2건</small></p>
+          </article>
+        </section>
+
+        <form class="filter" aria-label="검색 조건" role="search" data-filter-form>
+          <label class="filter__search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7079" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input type="search" aria-label="판매처, 주문번호" placeholder="판매처, 주문번호">
+          </label>
+          <select class="filter__select" aria-label="정산월">
+            <option>정산월 · 2026년 11월</option>
+            <option>2026년 10월</option>
+            <option>2026년 9월</option>
+          </select>
+          <select class="filter__select" aria-label="판매처" data-match>
+            <option>판매처 · 전체 5</option>
+            <option>쿠팡</option>
+            <option>스마트스토어</option>
+            <option>텐바이텐</option>
+            <option>자사몰</option>
+            <option>29CM</option>
+          </select>
+          <select class="filter__select" aria-label="상태" data-match>
+            <option>상태 · 전체</option>
+            <option>차이 있음</option>
+            <option>일치</option>
+          </select>
+          <button class="filter__submit" type="submit">조회</button>
+        </form>
+
+        <div class="columns">
+          <div class="columns__main">
+            <section class="panel" aria-label="판매처별 정산">
+              <div class="panel__head">
+                <div class="tabs" role="tablist" aria-label="보기">
+                  <button class="tab" type="button" role="tab" aria-selected="true" data-filter="전체">전체 5</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-filter="차이 있음" tabindex="-1">차이 있음 1</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-filter="일치" tabindex="-1">일치 4</button>
+                </div>
+                <span class="caption">차이 있는 판매처 먼저</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <colgroup><col style="width: 21%"><col style="width: 14%"><col style="width: 13%"><col style="width: 14%"><col style="width: 14%"><col style="width: 10%"><col style="width: 14%"></colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col">판매처</th>
+                      <th class="num" scope="col">매출</th>
+                      <th class="num" scope="col">수수료</th>
+                      <th class="num" scope="col">받을 금액</th>
+                      <th class="num" scope="col">입금액</th>
+                      <th class="num" scope="col">차이</th>
+                      <th scope="col">상태</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="is-selected" data-group="전체,차이 있음">
+                      <td><div class="media"><span class="initial" aria-hidden="true">텐</span><div><span class="table__title">텐바이텐</span><span class="table__desc">엑셀 정산서</span></div></div></td>
+                      <td class="num">12,470,000</td>
+                      <td class="num">1,870,000</td>
+                      <td class="num">10,600,000</td>
+                      <td class="num">10,513,600</td>
+                      <td class="num"><b class="is-danger">−86,400</b></td>
+                      <td><span class="badge badge--red">차이 있음</span></td>
+                    </tr>
+                    <tr data-group="전체,일치">
+                      <td><div class="media"><span class="initial" aria-hidden="true">쿠</span><div><span class="table__title">쿠팡</span><span class="table__desc">API 정산서</span></div></div></td>
+                      <td class="num">60,900,000</td>
+                      <td class="num">6,580,000</td>
+                      <td class="num">54,320,000</td>
+                      <td class="num">54,320,000</td>
+                      <td class="num">0</td>
+                      <td><span class="badge">일치</span></td>
+                    </tr>
+                    <tr data-group="전체,일치">
+                      <td><div class="media"><span class="initial" aria-hidden="true">스</span><div><span class="table__title">스마트스토어</span><span class="table__desc">API 정산서</span></div></div></td>
+                      <td class="num">41,250,000</td>
+                      <td class="num">2,310,000</td>
+                      <td class="num">38,940,000</td>
+                      <td class="num">38,940,000</td>
+                      <td class="num">0</td>
+                      <td><span class="badge">일치</span></td>
+                    </tr>
+                    <tr data-group="전체,일치">
+                      <td><div class="media"><span class="initial" aria-hidden="true">자</span><div><span class="table__title">자사몰</span><span class="table__desc">결제대행사</span></div></div></td>
+                      <td class="num">7,650,000</td>
+                      <td class="num">230,000</td>
+                      <td class="num">7,420,000</td>
+                      <td class="num">7,420,000</td>
+                      <td class="num">0</td>
+                      <td><span class="badge">일치</span></td>
+                    </tr>
+                    <tr data-group="전체,일치">
+                      <td><div class="media"><span class="initial" aria-hidden="true">29</span><div><span class="table__title">29CM</span><span class="table__desc">API 정산서</span></div></div></td>
+                      <td class="num">2,730,000</td>
+                      <td class="num">410,000</td>
+                      <td class="num">2,320,000</td>
+                      <td class="num">2,320,000</td>
+                      <td class="num">0</td>
+                      <td><span class="badge">일치</span></td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td>합계</td>
+                      <td class="num">125,000,000</td>
+                      <td class="num">11,400,000</td>
+                      <td class="num">113,600,000</td>
+                      <td class="num">113,513,600</td>
+                      <td class="num">−86,400</td>
+                      <td></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </section>
+            <section class="note" aria-label="안내">오늘의집은 12월에 입점해서 다음 달 정산부터 나와요.</section>
+          </div>
+          <aside class="aside" aria-label="상세">
+            <div class="media">
+              <span class="initial initial--large" aria-hidden="true">텐</span>
+              <div>
+                <h2>텐바이텐</h2>
+                <p class="aside__desc">11월 정산서 · 12/10 받음</p>
+              </div>
+            </div>
+            <div class="notice">
+              <b>왜 다를까요</b>
+              <p>정산서에는 있는데 장부에 없는 수수료가 2건이에요. 둘을 더하면 차이와 정확히 같아요.</p>
+            </div>
+            <div class="stack stack--8">
+              <h3>빠진 수수료</h3>
+              <div class="fact"><span>플래너 기획전 추가 수수료</span><b>₩61,200</b></div>
+              <div class="fact"><span>쿠폰 할인 분담금</span><b>₩25,200</b></div>
+              <div class="fact"><span>합계</span><b class="is-danger">₩86,400</b></div>
+            </div>
+            <div class="stack stack--8">
+              <h3>만들어질 전표</h3>
+              <div class="fact"><span>차변 831 지급수수료</span><b>₩86,400</b></div>
+              <div class="fact"><span>대변 108 외상매출금</span><b>₩86,400</b></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn" type="button">판매처 문의</button>
+              <a class="btn btn--primary" href="voucher.html">전표 만들기</a>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

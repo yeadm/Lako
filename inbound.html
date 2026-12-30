@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>입고 일정 · Lako</title>
+  <link rel="icon" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-menu="inventory" data-page="inbound">
+  <div class="frame">
+    <!-- 왼쪽 메뉴, 위쪽 검색줄, 하위 메뉴는 js/layout.js 에서 그립니다 -->
+    <nav class="sidebar" aria-label="메뉴" data-sidebar></nav>
+
+    <div class="content">
+      <header class="topbar" data-topbar></header>
+
+      <main class="main">
+        <div class="page-head">
+          <div>
+            <nav class="subnav" data-subnav></nav>
+            <h1>입고 일정</h1>
+            <p>12월 23일 수요일 13:02 기준 · 이천 물류센터</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn" type="button">엑셀 다운로드</button>
+            <button class="btn btn--primary" type="button">+ 입고 예정 등록</button>
+          </div>
+        </div>
+
+        <section class="summary" aria-label="요약">
+          <article class="card card--sky">
+            <div class="card__head">
+              <span>이번 주 입고</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l5 5v5H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+              </span>
+            </div>
+            <p class="card__value">7<small> 건 · 250개</small></p>
+          </article>
+          <article class="card card--mint">
+            <div class="card__head">
+              <span>입고 완료</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+              </span>
+            </div>
+            <p class="card__value">1<small> 건 · 60개</small></p>
+          </article>
+          <article class="card card--lavender">
+            <div class="card__head">
+              <span>지연 · 부분 입고</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
+              </span>
+            </div>
+            <p class="card__value">2<small> 건</small></p>
+          </article>
+          <article class="card card--cream">
+            <div class="card__head">
+              <span>오늘 남은 입고</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+            </div>
+            <p class="card__value">2<small> 건 · 50개</small></p>
+          </article>
+        </section>
+
+        <section class="filter filter--calendar" aria-label="기간">
+          <button class="filter__arrow" type="button" aria-label="이전">‹</button>
+          <b class="filter__title">2026년 12월</b>
+          <button class="filter__arrow" type="button" aria-label="다음">›</button>
+          <div class="segment" role="group" aria-label="보기">
+            <a class="segment__link" href="inbound.html" aria-current="page">월</a>
+            <a class="segment__link" href="inbound-week.html">주</a>
+            <a class="segment__link" href="inbound-forecast.html">재고 예상</a>
+          </div>
+          <select class="filter__select filter__select--auto" aria-label="창고">
+            <option>전체 창고</option>
+            <option selected>이천 물류센터</option>
+            <option>김포 물류센터</option>
+          </select>
+          <select class="filter__select filter__select--auto" aria-label="상태">
+            <option>상태 · 전체</option>
+            <option>예정</option>
+            <option>완료</option>
+            <option>지연·부분 입고</option>
+          </select>
+          <span class="legend legend--right">
+            <span class="legend__item"><span class="legend__mark" aria-hidden="true"></span>예정</span>
+            <span class="legend__item"><span class="legend__mark legend__mark--done" aria-hidden="true"></span>완료</span>
+            <span class="legend__item"><span class="legend__mark legend__mark--problem" aria-hidden="true"></span>지연·부분 입고</span>
+          </span>
+        </section>
+
+        <section class="calendar" aria-label="월간 입고 달력">
+          <div class="calendar__weekdays"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span class="is-danger">일</span></div>
+          <div class="calendar__week">
+            <div class="calendar__day calendar__day--other"><span class="calendar__date"><span class="calendar__num muted">30</span></span></div>
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">1</span></span></div>
+            <div class="calendar__day">
+              <span class="calendar__date"><span class="calendar__num">2</span></span>
+              <span class="delivery delivery--done"><span>✓ 젤펜 블랙</span><b class="bold">120</b></span>
+            </div>
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">3</span></span></div>
+            <div class="calendar__day">
+              <span class="calendar__date"><span class="calendar__num">4</span></span>
+              <span class="delivery delivery--done"><span>✓ 노트 A5</span><b class="bold">80</b></span>
+            </div>
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">5</span></span></div>
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num is-danger">6</span></span></div>
+          </div>
+          <div class="calendar__week">
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">7</span></span></div>
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">8</span></span></div>
+            <div class="calendar__day">
+              <span class="calendar__date"><span class="calendar__num">9</span></span>
+              <span class="delivery delivery--done"><span>✓ 플래너 네이비</span><b class="bold">60</b></span>
+            </div>
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">10</span></span></div>
+            <div class="calendar__day">
+              <span class="calendar__date"><span class="calendar__num">11</span></span>
+              <span class="delivery delivery--done"><span>✓ 마스킹테이프</span><b class="bold">50</b></span>
+            </div>
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">12</span></span></div>
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num is-danger">13</span></span></div>
+          </div>
+          <div class="calendar__week">
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">14</span></span></div>
+            <div class="calendar__day">
+              <span class="calendar__date"><span class="calendar__num">15</span></span>
+              <span class="delivery delivery--done"><span>✓ 형광펜</span><b class="bold">30</b></span>
+            </div>
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">16</span></span></div>
+            <div class="calendar__day">
+              <span class="calendar__date"><span class="calendar__num">17</span></span>
+              <span class="delivery delivery--problem"><span>부분 플래너 크림</span><b class="bold">40</b></span>
+            </div>
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">18</span></span></div>
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">19</span></span></div>
+            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num is-danger">20</span></span></div>
+          </div>
+          <div class="calendar__week">
+            <div class="calendar__day calendar__day--tall">
+              <span class="calendar__date"><span class="calendar__num">21</span></span>
+              <span class="delivery delivery--problem"><span>지연 스티커 팩</span><b class="bold">40</b></span>
+            </div>
+            <div class="calendar__day calendar__day--tall">
+              <span class="calendar__date"><span class="calendar__num">22</span></span>
+              <span class="delivery delivery--done"><span>✓ 젤펜 블랙</span><b class="bold">60</b></span>
+            </div>
+            <div class="calendar__day calendar__day--tall">
+              <span class="calendar__date"><span class="calendar__num calendar__num--today">23</span><span class="dim small">2건 · <b class="bold ink">50</b></span></span>
+              <span class="delivery"><span>형광펜</span><b class="bold">20</b></span>
+              <span class="delivery"><span>노트 A5</span><b class="bold">30</b></span>
+            </div>
+            <div class="calendar__day calendar__day--tall calendar__day--picked">
+              <span class="calendar__date"><span class="calendar__num">24</span><span class="dim small">3건 · <b class="bold ink">100</b></span></span>
+              <span class="delivery"><span>플래너 네이비</span><b class="bold">30</b></span>
+              <span class="delivery"><span>플래너 크림</span><b class="bold">20</b></span>
+              <span class="delivery"><span>젤펜 블랙</span><b class="bold">50</b></span>
+            </div>
+            <div class="calendar__day calendar__day--tall">
+              <span class="calendar__date"><span class="calendar__num is-danger">25</span></span>
+              <span class="is-danger small">성탄절 · 입고 없음</span>
+            </div>
+            <div class="calendar__day calendar__day--tall">
+              <span class="calendar__date"><span class="calendar__num">26</span></span>
+              <span class="delivery"><span>스티커 팩</span><b class="bold">40</b></span>
+            </div>
+            <div class="calendar__day calendar__day--tall"><span class="calendar__date"><span class="calendar__num is-danger">27</span></span></div>
+          </div>
+          <div class="day-detail">
+            <div class="row-between">
+              <span class="day-detail__title">내일 12월 24일 목요일 <small>입고 3건 · 100개</small></span>
+              <span class="btn-row">
+                <button class="btn btn--small btn--primary" type="button">입고 검수 준비</button>
+              </span>
+            </div>
+            <div class="day-detail__list">
+              <div class="arrival">
+                <b class="arrival__time">10:00</b>
+                <div class="arrival__info"><span class="arrival__name">2027 데스크 플래너 · 네이비</span><span class="caption caption--dark">이천 물류센터 · 도크 A · 기다리는 주문 5건</span></div>
+                <b class="arrival__count">30</b>
+              </div>
+              <div class="arrival">
+                <b class="arrival__time">10:00</b>
+                <div class="arrival__info"><span class="arrival__name">2027 데스크 플래너 · 크림</span><span class="caption caption--dark">이천 물류센터 · 도크 A · 기다리는 주문 3건</span></div>
+                <b class="arrival__count">20</b>
+              </div>
+              <div class="arrival">
+                <b class="arrival__time">15:00</b>
+                <div class="arrival__info"><span class="arrival__name">젤펜 0.5 · 블랙 10입</span><span class="caption caption--dark">이천 물류센터 · 도크 B · 재고 11개 남음</span></div>
+                <b class="arrival__count">50</b>
+              </div>
+            </div>
+          </div>
+          <div class="calendar__week">
+            <div class="calendar__day calendar__day--tall"><span class="calendar__date"><span class="calendar__num">28</span></span></div>
+            <div class="calendar__day calendar__day--tall">
+              <span class="calendar__date"><span class="calendar__num">29</span></span>
+              <span class="delivery"><span>노트 세트</span><b class="bold">100</b></span>
+            </div>
+            <div class="calendar__day calendar__day--tall">
+              <span class="calendar__date"><span class="calendar__num">30</span></span>
+              <span class="delivery"><span>3색 볼펜</span><b class="bold">200</b></span>
+            </div>
+            <div class="calendar__day calendar__day--tall"><span class="calendar__date"><span class="calendar__num">31</span></span><span class="calendar__memo">연말 재고 실사</span></div>
+            <div class="calendar__day calendar__day--tall calendar__day--other"><span class="calendar__date"><span class="calendar__num muted">1</span></span></div>
+            <div class="calendar__day calendar__day--tall calendar__day--other"><span class="calendar__date"><span class="calendar__num muted">2</span></span></div>
+            <div class="calendar__day calendar__day--tall calendar__day--other"><span class="calendar__date"><span class="calendar__num muted">3</span></span></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

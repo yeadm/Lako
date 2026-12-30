@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>입고 일정 · Lako</title>
+  <link rel="icon" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-menu="inventory" data-page="inbound">
+  <div class="frame">
+    <!-- 왼쪽 메뉴, 위쪽 검색줄, 하위 메뉴는 js/layout.js 에서 그립니다 -->
+    <nav class="sidebar" aria-label="메뉴" data-sidebar></nav>
+
+    <div class="content">
+      <header class="topbar" data-topbar></header>
+
+      <main class="main">
+        <div class="page-head">
+          <div>
+            <nav class="subnav" data-subnav></nav>
+            <h1>입고 일정</h1>
+            <p>12월 23일 수요일 13:02 기준 · 상품이 언제 품절되는지 다른 부서도 미리 볼 수 있어요</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn" type="button">엑셀 다운로드</button>
+            <button class="btn" type="button">이 화면 공유</button>
+          </div>
+        </div>
+
+        <section class="summary" aria-label="요약">
+          <article class="card card--sky">
+            <div class="card__head">
+              <span>이번 주 입고</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l5 5v5H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+              </span>
+            </div>
+            <p class="card__value">7<small> 건 · 250개</small></p>
+          </article>
+          <article class="card card--mint">
+            <div class="card__head">
+              <span>입고 완료</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+              </span>
+            </div>
+            <p class="card__value">1<small> 건 · 60개</small></p>
+          </article>
+          <article class="card card--lavender">
+            <div class="card__head">
+              <span>지연 · 부분 입고</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
+              </span>
+            </div>
+            <p class="card__value">2<small> 건</small></p>
+          </article>
+          <article class="card card--cream">
+            <div class="card__head">
+              <span>오늘 남은 입고</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+            </div>
+            <p class="card__value">2<small> 건 · 50개</small></p>
+          </article>
+        </section>
+
+        <section class="filter filter--calendar" aria-label="기간">
+          <b class="filter__title">1월 5일까지 2주 예상</b>
+          <div class="segment" role="group" aria-label="보기">
+            <a class="segment__link" href="inbound.html">월</a>
+            <a class="segment__link" href="inbound-week.html">주</a>
+            <a class="segment__link" href="inbound-forecast.html" aria-current="page">재고 예상</a>
+          </div>
+          <select class="filter__select filter__select--auto" aria-label="창고">
+            <option>전체 창고</option>
+            <option selected>이천 물류센터</option>
+            <option>김포 물류센터</option>
+          </select>
+          <span class="filter__note">최근 10주와 작년 같은 시기 판매로 계산 · 재고가 충분한 305개 상품은 접어뒀어요</span>
+        </section>
+
+        <div class="board">
+          <section class="board__column" aria-label="올해 안에 품절돼요">
+            <div class="board__head">
+              <span class="row-between"><b class="board__title">올해 안에 품절돼요</b><span class="badge badge--red board__count">2개</span></span>
+              <span class="dim small">지금 없거나, 들어와도 연말 전에 떨어져요</span>
+            </div>
+            <article class="forecast">
+              <div class="media">
+                <span class="initial" aria-hidden="true">MT</span>
+                <span class="forecast__name"><span class="forecast__title">마스킹테이프</span><span class="dim small">파스텔 5종</span></span>
+              </div>
+              <div class="counts">
+                <span class="count"><span>지금 재고</span><b>0개</b></span>
+                <span class="count count--red"><span>입고</span><b>없음</b></span>
+                <span class="count count--red"><span>상태</span><b>품절</b></span>
+              </div>
+              <div class="line"><span class="is-danger medium">오늘까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">90개</b></span></div>
+            </article>
+            <article class="forecast">
+              <div class="media">
+                <span class="initial" aria-hidden="true">GP</span>
+                <span class="forecast__name"><span class="forecast__title">젤펜 0.5</span><span class="dim small">블랙 10입</span></span>
+              </div>
+              <div class="counts">
+                <span class="count"><span class="caption caption--dark">지금 재고</span><b>11개</b></span>
+                <span class="count count--blue"><span>내일 입고</span><b>+50</b></span>
+                <span class="count count--red"><span>품절 예상</span><b>12/30</b></span>
+              </div>
+              <div class="line"><span class="is-danger medium">오늘까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">220개</b></span></div>
+            </article>
+          </section>
+          <section class="board__column" aria-label="1월 초에 품절돼요">
+            <div class="board__head">
+              <span class="row-between"><b class="board__title">1월 초에 품절돼요</b><span class="badge badge--blue board__count">4개</span></span>
+              <span class="dim small">이번에 들어와도 1월 초에 다시 떨어져요</span>
+            </div>
+            <article class="forecast">
+              <div class="media">
+                <span class="initial" aria-hidden="true">DP</span>
+                <span class="forecast__name"><span class="forecast__title">2027 데스크 플래너</span><span class="dim small">네이비</span></span>
+              </div>
+              <div class="counts">
+                <span class="count"><span class="caption caption--dark">지금 재고</span><b>7개</b></span>
+                <span class="count count--blue"><span>내일 입고</span><b>+30</b></span>
+                <span class="count count--red"><span>품절 예상</span><b>1/1</b></span>
+              </div>
+              <div class="line"><span class="dim">12/26까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">70개</b></span></div>
+            </article>
+            <article class="forecast">
+              <div class="media">
+                <span class="initial" aria-hidden="true">DP</span>
+                <span class="forecast__name"><span class="forecast__title">2027 데스크 플래너</span><span class="dim small">크림</span></span>
+              </div>
+              <div class="counts">
+                <span class="count"><span class="caption caption--dark">지금 재고</span><b>5개</b></span>
+                <span class="count count--blue"><span>내일 입고</span><b>+20</b></span>
+                <span class="count count--red"><span>품절 예상</span><b>1/1</b></span>
+              </div>
+              <div class="line"><span class="dim">12/26까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">50개</b></span></div>
+            </article>
+            <article class="forecast">
+              <div class="media">
+                <span class="initial" aria-hidden="true">SN</span>
+                <span class="forecast__name"><span class="forecast__title">스프링 노트 A5</span><span class="dim small">모눈</span></span>
+              </div>
+              <div class="counts">
+                <span class="count"><span class="caption caption--dark">지금 재고</span><b>9개</b></span>
+                <span class="count count--blue"><span>오늘 입고</span><b>+30</b></span>
+                <span class="count count--red"><span>품절 예상</span><b>1/1</b></span>
+              </div>
+              <div class="line"><span class="dim">12/26까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">80개</b></span></div>
+            </article>
+            <article class="forecast">
+              <div class="media">
+                <span class="initial" aria-hidden="true">HL</span>
+                <span class="forecast__name"><span class="forecast__title">형광펜</span><span class="dim small">5색 세트</span></span>
+              </div>
+              <div class="counts">
+                <span class="count"><span class="caption caption--dark">지금 재고</span><b>2개</b></span>
+                <span class="count count--blue"><span>오늘 입고</span><b>+20</b></span>
+                <span class="count count--red"><span>품절 예상</span><b>1/4</b></span>
+              </div>
+              <div class="line"><span class="dim">12/26까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">40개</b></span></div>
+            </article>
+          </section>
+          <section class="board__column" aria-label="들어오면 팔 수 있어요">
+            <div class="board__head">
+              <span class="row-between"><b class="board__title">들어오면 팔 수 있어요</b><span class="badge board__count">3개</span></span>
+              <span class="dim small">입고 날짜부터 판매할 수 있어요</span>
+            </div>
+            <article class="forecast">
+              <div class="media">
+                <span class="initial" aria-hidden="true">ST</span>
+                <span class="forecast__name"><span class="forecast__title">다이어리 스티커 팩</span><span class="dim small">겨울</span></span>
+              </div>
+              <div class="counts">
+                <span class="count"><span class="caption caption--dark">지금 재고</span><b>0개</b></span>
+                <span class="count count--blue"><span>12/26 입고</span><b>+40</b></span>
+                <span class="count"><span class="caption caption--dark">입고 후</span><b>충분</b></span>
+              </div>
+            </article>
+            <article class="forecast">
+              <div class="media">
+                <span class="initial" aria-hidden="true">SN</span>
+                <span class="forecast__name"><span class="forecast__title">스프링 노트 A5</span><span class="dim small">3권 세트 · 새 상품</span></span>
+              </div>
+              <div class="counts">
+                <span class="count"><span class="caption caption--dark">지금 재고</span><b>0개</b></span>
+                <span class="count count--blue"><span>12/29 입고</span><b>+100</b></span>
+                <span class="count"><span class="caption caption--dark">입고 후</span><b>판매 시작</b></span>
+              </div>
+            </article>
+            <article class="forecast">
+              <div class="media">
+                <span class="initial" aria-hidden="true">BP</span>
+                <span class="forecast__name"><span class="forecast__title">3색 볼펜</span><span class="dim small">파스텔 · 새 상품</span></span>
+              </div>
+              <div class="counts">
+                <span class="count"><span class="caption caption--dark">지금 재고</span><b>0개</b></span>
+                <span class="count count--blue"><span>12/30 입고</span><b>+200</b></span>
+                <span class="count"><span class="caption caption--dark">입고 후</span><b>판매 시작</b></span>
+              </div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

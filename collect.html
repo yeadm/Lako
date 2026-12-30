@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>주문 수집 · Lako</title>
+  <link rel="icon" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-menu="fulfillment" data-page="collect">
+  <div class="frame">
+    <!-- 왼쪽 메뉴, 위쪽 검색줄, 하위 메뉴는 js/layout.js 에서 그립니다 -->
+    <nav class="sidebar" aria-label="메뉴" data-sidebar></nav>
+
+    <div class="content">
+      <header class="topbar" data-topbar></header>
+
+      <main class="main">
+        <div class="page-head">
+          <div>
+            <nav class="subnav" data-subnav></nav>
+            <h1>주문 수집</h1>
+            <p>12월 23일 2차 발주 · 30분마다 자동 수집 · 마지막 13:00</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn" type="button">수동 주문 등록</button>
+            <button class="btn btn--primary" type="button">지금 모두 수집</button>
+          </div>
+        </div>
+
+        <section class="summary" aria-label="요약">
+          <article class="card card--sky">
+            <div class="card__head">
+              <span>오늘 수집한 주문</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+              </span>
+            </div>
+            <p class="card__value">1,190<small> 건</small></p>
+          </article>
+          <article class="card card--mint">
+            <div class="card__head">
+              <span>상품 매칭 완료</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+              </span>
+            </div>
+            <p class="card__value">1,184<small> 건 · 99%</small></p>
+          </article>
+          <article class="card card--lavender">
+            <div class="card__head">
+              <span>확인할 판매처</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>
+              </span>
+            </div>
+            <p class="card__value">1<small> 곳 · 연결 끊김</small></p>
+          </article>
+          <article class="card card--cream">
+            <div class="card__head">
+              <span>다음 자동 수집</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+            </div>
+            <p class="card__value">13:30<small> · 28분 뒤</small></p>
+          </article>
+        </section>
+
+        <form class="filter" aria-label="검색 조건" role="search" data-filter-form>
+          <label class="filter__search filter__search--long">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7079" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input type="search" aria-label="주문번호, 주문자, 상품명" placeholder="주문번호, 주문자, 상품명">
+          </label>
+          <select class="filter__select filter__select--narrow" aria-label="수집일 기간" data-period>
+            <option value="0" selected>오늘</option>
+            <option value="1">어제</option>
+            <option value="3">최근 3일</option>
+            <option value="7">최근 일주일</option>
+            <option value="30">최근 한 달</option>
+            <option value="c">사용자 지정</option>
+          </select>
+          <div class="filter__period" role="group" aria-label="조회 기간">
+            <span>수집일</span>
+            <input type="date" aria-label="시작일" value="2026-12-23" max="2026-12-23">
+            <span class="muted">~</span>
+            <input type="date" aria-label="종료일" value="2026-12-23" min="2026-12-23">
+          </div>
+          <select class="filter__select" aria-label="판매처" data-match>
+            <option>판매처 · 전체 6</option>
+            <option>쿠팡</option>
+            <option>스마트스토어</option>
+            <option>텐바이텐</option>
+            <option>자사몰</option>
+            <option>29CM</option>
+            <option>오늘의집</option>
+          </select>
+          <select class="filter__select" aria-label="상태" data-match>
+            <option>상태 · 전체</option>
+            <option>연결 끊김</option>
+            <option>정상</option>
+          </select>
+          <button class="filter__submit" type="submit">검색</button>
+        </form>
+
+        <div class="columns">
+          <div class="columns__main">
+            <section class="panel" aria-label="판매처별 수집">
+              <div class="panel__head">
+                <div class="tabs" role="tablist" aria-label="보기">
+                  <button class="tab" type="button" role="tab" aria-selected="true" data-filter="판매처별">판매처별 6</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-filter="주문별" tabindex="-1">주문별 1,190</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-filter="수집 기록" tabindex="-1">수집 기록</button>
+                </div>
+                <span class="caption">문제 있는 판매처 먼저</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <colgroup><col style="width: 25%"><col style="width: 18%"><col style="width: 13%"><col style="width: 13%"><col style="width: 14%"><col style="width: 17%"></colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col">판매처</th>
+                      <th scope="col">마지막 수집</th>
+                      <th class="num" scope="col">최근 신규</th>
+                      <th class="num" scope="col">오늘 누계</th>
+                      <th scope="col">상태</th>
+                      <th scope="col">처리</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="is-selected" data-group="판매처별">
+                      <td><div class="media"><span class="initial" aria-hidden="true">오</span><div><span class="table__title">오늘의집</span><span class="table__desc">API 연동</span></div></div></td>
+                      <td><b class="is-danger">09:00 · 4시간 전</b></td>
+                      <td class="num">0</td>
+                      <td class="num">38</td>
+                      <td><span class="badge badge--red">연결 끊김</span></td>
+                      <td><a class="table__link" href="collect.html">다시 연결 →</a></td>
+                    </tr>
+                    <tr data-group="판매처별">
+                      <td><div class="media"><span class="initial" aria-hidden="true">쿠</span><div><span class="table__title">쿠팡</span><span class="table__desc">API 연동</span></div></div></td>
+                      <td>13:00</td>
+                      <td class="num">41</td>
+                      <td class="num">462</td>
+                      <td><span class="badge">정상</span></td>
+                      <td><span class="muted">자동 수집</span></td>
+                    </tr>
+                    <tr data-group="판매처별">
+                      <td><div class="media"><span class="initial" aria-hidden="true">스</span><div><span class="table__title">스마트스토어</span><span class="table__desc">API 연동</span></div></div></td>
+                      <td>13:00</td>
+                      <td class="num">29</td>
+                      <td class="num">338</td>
+                      <td><span class="badge">정상</span></td>
+                      <td><span class="muted">자동 수집</span></td>
+                    </tr>
+                    <tr data-group="판매처별">
+                      <td><div class="media"><span class="initial" aria-hidden="true">텐</span><div><span class="table__title">텐바이텐</span><span class="table__desc">엑셀 업로드</span></div></div></td>
+                      <td>12:40</td>
+                      <td class="num">18</td>
+                      <td class="num">187</td>
+                      <td><span class="badge">정상</span></td>
+                      <td><span class="muted">엑셀 올리기</span></td>
+                    </tr>
+                    <tr data-group="판매처별">
+                      <td><div class="media"><span class="initial" aria-hidden="true">자</span><div><span class="table__title">자사몰</span><span class="table__desc">API 연동</span></div></div></td>
+                      <td>13:00</td>
+                      <td class="num">7</td>
+                      <td class="num">104</td>
+                      <td><span class="badge">정상</span></td>
+                      <td><span class="muted">자동 수집</span></td>
+                    </tr>
+                    <tr data-group="판매처별">
+                      <td><div class="media"><span class="initial" aria-hidden="true">29</span><div><span class="table__title">29CM</span><span class="table__desc">API 연동</span></div></div></td>
+                      <td>13:00</td>
+                      <td class="num">5</td>
+                      <td class="num">61</td>
+                      <td><span class="badge">정상</span></td>
+                      <td><span class="muted">자동 수집</span></td>
+                    </tr>
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td>합계</td>
+                      <td></td>
+                      <td class="num">100</td>
+                      <td class="num">1,190</td>
+                      <td></td>
+                      <td></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </section>
+          </div>
+          <aside class="aside" aria-label="상세">
+            <div class="media">
+              <span class="initial initial--large" aria-hidden="true">오</span>
+              <div>
+                <h2>오늘의집</h2>
+                <p class="aside__desc">API 연동 · 12월 입점</p>
+              </div>
+            </div>
+            <div class="notice">
+              <b>왜 멈췄나요</b>
+              <p>판매처 인증키가 오늘 09:00에 만료됐어요. 새 키를 넣으면 빠진 주문을 09:00부터 이어서 가져와요.</p>
+            </div>
+            <div class="stack stack--8">
+              <h3>영향</h3>
+              <div class="fact"><span>수집이 멈춘 시간</span><b class="is-danger">4시간</b></div>
+              <div class="fact"><span>어제 같은 시간 주문</span><b>14건</b></div>
+              <div class="fact"><span>발주 마감</span><b>오늘 14:00</b></div>
+            </div>
+            <label class="field">새 인증키<input type="text" value="" placeholder="판매처 관리자 화면에서 복사"></label>
+            <div class="btn-row">
+              <button class="btn" type="button">엑셀로 올리기</button>
+              <button class="btn btn--primary" type="button">다시 연결</button>
+            </div>
+            <div class="stack stack--10">
+              <h3>오늘 수집 기록</h3>
+              <ol class="timeline">
+                <li class="timeline__item"><span class="timeline__dot timeline__dot--problem" aria-hidden="true"></span><span class="timeline__text"><span class="is-danger bold">인증 만료로 멈춤</span><span class="muted nowrap">09:30</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot" aria-hidden="true"></span><span class="timeline__text"><span>38건 수집</span><span class="muted nowrap">09:00</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot" aria-hidden="true"></span><span class="timeline__text"><span>어제 저녁 주문 12건 수집</span><span class="muted nowrap">08:00</span></span></li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

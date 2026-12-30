@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>월마감 관리 · Lako</title>
+  <link rel="icon" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-menu="accounting" data-page="closing">
+  <div class="frame">
+    <!-- 왼쪽 메뉴, 위쪽 검색줄, 하위 메뉴는 js/layout.js 에서 그립니다 -->
+    <nav class="sidebar" aria-label="메뉴" data-sidebar></nav>
+
+    <div class="content">
+      <header class="topbar" data-topbar></header>
+
+      <main class="main">
+        <div class="page-head">
+          <div>
+            <nav class="subnav" data-subnav></nav>
+            <h1>월마감 관리</h1>
+            <p>2026년 11월 · 목표일 12월 24일</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn" type="button"><kbd>F5</kbd>새로고침</button>
+            <button class="btn" type="button"><kbd>F10</kbd>변경 이력</button>
+            <button class="btn btn--done" type="button"><kbd>F8</kbd>11월 마감 확정 · 3개 남음</button>
+          </div>
+        </div>
+
+        <section class="summary" aria-label="요약">
+          <article class="card card--sky">
+            <div class="card__head">
+              <span>검증 항목</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg>
+              </span>
+            </div>
+            <p class="card__value">12<small> 개</small></p>
+          </article>
+          <article class="card card--mint">
+            <div class="card__head">
+              <span>시스템 검증 통과</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+              </span>
+            </div>
+            <p class="card__value">9<small> 개</small></p>
+          </article>
+          <article class="card card--lavender">
+            <div class="card__head">
+              <span>처리할 항목</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>
+              </span>
+            </div>
+            <p class="card__value">3<small> 개 · 다른 부서 1</small></p>
+          </article>
+          <article class="card card--cream">
+            <div class="card__head">
+              <span>마감 목표일</span>
+              <span class="card__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+            </div>
+            <p class="card__value">D-1<small> · 12/24</small></p>
+          </article>
+        </section>
+
+        <section class="filter filter--months" aria-label="마감 월">
+          <div class="chips" role="group" aria-label="월 선택">
+            <button class="month" type="button">9월 마감 완료</button>
+            <button class="month" type="button">10월 마감 완료</button>
+            <button class="month" type="button" aria-pressed="true">11월 진행 중</button>
+            <button class="month" type="button">12월</button>
+          </div>
+          <span class="dim small">모든 항목이 통과해야 <b class="bold ink">F8 마감 확정</b>이 켜져요</span>
+        </section>
+
+        <div class="columns">
+          <div class="columns__main">
+            <section class="panel" aria-label="검증 항목">
+              <div class="panel__head">
+                <div class="tabs" role="tablist" aria-label="보기">
+                  <button class="tab" type="button" role="tab" aria-selected="true" data-filter="처리 필요">처리 필요 3</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-filter="통과" tabindex="-1">통과 9</button>
+                  <button class="tab" type="button" role="tab" aria-selected="false" data-filter="전체" tabindex="-1">전체 12</button>
+                </div>
+                <span class="caption">시스템 데이터로 자동 확인 · 10분 전</span>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <colgroup><col style="width: 33%"><col style="width: 31%"><col style="width: 15%"><col style="width: 21%"></colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col">검증 항목</th>
+                      <th scope="col">결과</th>
+                      <th scope="col">상태</th>
+                      <th scope="col">조치</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-group="처리 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">146</span><div><span class="table__title">재고자산 대사</span><span class="table__desc">재고 수불부와 장부 비교</span></div></div></td>
+                      <td><span class="table__title">차이 ₩1,240,000</span><span class="table__desc">플래너 출고 3건 매출전표 누락 추정</span></td>
+                      <td><span class="badge badge--red">차이 있음</span></td>
+                      <td><a class="table__link" href="stock-ledger.html">수불부와 비교 →</a></td>
+                    </tr>
+                    <tr data-group="처리 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">108</span><div><span class="table__title">판매처 정산 대사</span><span class="table__desc">매출과 실제 입금 비교</span></div></div></td>
+                      <td><span class="table__title">차이 ₩86,400</span><span class="table__desc">텐바이텐 수수료 2건 미반영</span></td>
+                      <td><span class="badge badge--red">차이 있음</span></td>
+                      <td><a class="table__link" href="settlement.html">수수료 전표 만들기 →</a></td>
+                    </tr>
+                    <tr data-group="처리 필요,전체">
+                      <td><div class="media"><span class="initial" aria-hidden="true">251</span><div><span class="table__title">입고 확정</span><span class="table__desc">11월 입고분 매입 확정</span></div></div></td>
+                      <td><span class="table__title">미확정 2건</span><span class="table__desc">2027 플래너 · 구매팀 3일째</span></td>
+                      <td><span class="badge badge--blue">구매팀 대기</span></td>
+                      <td><a class="table__link" href="inbound.html">입고 확인 요청 →</a></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="panel__foot">
+                <span>통과한 9개 항목은 접어뒀어요 · 보통예금 잔액, 대차 차액 ₩0 등</span>
+                <button class="text-button" type="button">펼치기</button>
+              </div>
+            </section>
+          </div>
+          <aside class="aside" aria-label="상세">
+            <div class="media">
+              <span class="initial initial--large" aria-hidden="true">10</span>
+              <div>
+                <h2>마감된 10월 수정 요청</h2>
+                <p class="aside__desc">10/28 전표 00031 · 영업팀 박대리</p>
+              </div>
+            </div>
+            <div class="stack stack--8">
+              <h3>요청 내용</h3>
+              <div class="fact"><span>젤펜 10입 박스 반품</span><b>상품매출</b></div>
+              <div class="fact"><span>₩2,000,000 → ₩1,680,000</span><b class="is-danger">−₩320,000</b></div>
+            </div>
+            <div class="stack stack--8">
+              <h3>고치면 바뀌는 것</h3>
+              <div class="fact"><span>10월 상품매출</span><b class="is-danger">−₩320,000</b></div>
+              <div class="fact"><span>외상매출금</span><b class="is-danger">−₩320,000</b></div>
+              <div class="fact"><span>보고서</span><b>손익계산서 · 재무상태표</b></div>
+              <div class="fact"><span>이미 보고됨</span><b>10월 경영보고 (11/8)</b></div>
+            </div>
+            <div class="notice">
+              <b>추천 처리</b>
+              <p>10월은 이미 보고가 끝났어요. 11월에 반품 전표로 반영하면 보고한 숫자를 고치지 않아도 돼요.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn" type="button">10월 수정</button>
+              <button class="btn btn--primary" type="button">11월에 반영</button>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/tabs.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

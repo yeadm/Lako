@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로그인 · Lako</title>
+  <link rel="icon" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login">
+    <section class="login__brand">
+      <span class="login__shape" aria-hidden="true"><svg width="430" height="430" viewBox="4 4 40 40" fill="currentColor" aria-hidden="true"><path d="M9 5h7a3 3 0 0 1 3 3v21h21a3 3 0 0 1 3 3v7a4 4 0 0 1-4 4H10a5 5 0 0 1-5-5V9a4 4 0 0 1 4-4z"/><rect x="24" y="5" width="19" height="19" rx="4"/></svg></span>
+      <div class="login__logo">
+        <svg width="56" height="56" viewBox="4 4 40 40" fill="currentColor" aria-hidden="true"><path d="M9 5h7a3 3 0 0 1 3 3v21h21a3 3 0 0 1 3 3v7a4 4 0 0 1-4 4H10a5 5 0 0 1-5-5V9a4 4 0 0 1 4-4z"/><rect x="24" y="5" width="19" height="19" rx="4"/></svg>
+        <svg width="127" height="56" viewBox="0 5 181 80" fill="currentColor" role="img" aria-label="Lako"><path d="M0 6h13v78h-13z"/><path fill-rule="evenodd" d="M32 34H71V84H32a11 11 0 0 1 -11 -11V45a11 11 0 0 1 11 -11zM36.5 47H55.5a2.5 2.5 0 0 1 2.5 2.5V68.5a2.5 2.5 0 0 1 -2.5 2.5H36.5a2.5 2.5 0 0 1 -2.5 -2.5V49.5a2.5 2.5 0 0 1 2.5 -2.5z"/><path d="M79 6h13v78h-13z"/><path d="M107 34L123 34L107.5 57.5L125.5 84L109 84L91 62L91 53.5z"/><path fill-rule="evenodd" d="M142 34H170a11 11 0 0 1 11 11V73a11 11 0 0 1 -11 11H142a11 11 0 0 1 -11 -11V45a11 11 0 0 1 11 -11zM146.5 47H165.5a2.5 2.5 0 0 1 2.5 2.5V68.5a2.5 2.5 0 0 1 -2.5 2.5H146.5a2.5 2.5 0 0 1 -2.5 -2.5V49.5a2.5 2.5 0 0 1 2.5 -2.5z"/></svg>
+      </div>
+      <div class="login__copy">
+        <strong>창고와 장부를<br>하나로</strong>
+        <p>발주부터 월마감까지 한 화면에서 이어져요</p>
+      </div>
+    </section>
+
+    <main class="login__main">
+      <form class="login__form">
+        <div>
+          <h1>로그인</h1>
+          <p class="login__desc">회사 코드는 관리자에게 받을 수 있어요</p>
+        </div>
+        <div class="login__fields">
+          <label class="field">회사 코드<input type="text" name="company" placeholder="예: 1008" autocomplete="organization"></label>
+          <label class="field">아이디<input type="text" name="user" placeholder="사번 또는 이메일" autocomplete="username"></label>
+          <label class="field">비밀번호<input type="password" name="password" placeholder="비밀번호" autocomplete="current-password"></label>
+          <label class="check"><input type="checkbox" name="remember" checked>회사 코드와 아이디 기억하기</label>
+        </div>
+        <div class="login__actions">
+          <button class="btn btn--primary" type="submit">로그인</button>
+          <button class="text-button" type="button">비밀번호를 잊으셨나요?</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
