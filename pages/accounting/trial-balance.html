@@ -26,7 +26,7 @@
           <div>
             <nav class="subnav" data-subnav></nav>
             <h1>합계잔액시산표</h1>
-            <p>2026년 1월 1일 ~ 11월 30일 누적</p>
+            <p data-date="{y:year} {y:long} ~ {m-1/end:long} 누적">2026년 1월 1일 ~ 11월 30일 누적</p>
           </div>
           <div class="btn-group">
             <button class="btn" type="button"><kbd>F9</kbd>인쇄</button>
@@ -83,9 +83,9 @@
             <option value="c" selected>사용자 지정</option>
           </select>
           <div class="filter__period" role="group" aria-label="조회 기간">
-            <input type="date" aria-label="시작일" value="2026-01-01" max="2026-11-30">
+            <input type="date" aria-label="시작일" data-date="{y:iso}">
             <span class="muted">~</span>
-            <input type="date" aria-label="종료일" value="2026-11-30" min="2026-01-01">
+            <input type="date" aria-label="종료일" data-date="{m-1/end:iso}">
           </div>
           <select class="filter__select" aria-label="보기">
             <option>보기 · 합계 + 잔액</option>
@@ -288,7 +288,7 @@
                       <td><span class="muted">831</span> 지급수수료</td>
                       <td></td>
                       <td></td>
-                      <td><span class="badge badge--small badge--blue">11월 전월 대비 +49%</span></td>
+                      <td><span class="badge badge--small badge--blue" data-date="{m-1/1:month} 전월 대비 +49%">11월 전월 대비 +49%</span></td>
                     </tr>
                   </tbody>
                   <tfoot>
@@ -314,7 +314,7 @@
               </div>
             </div>
             <figure class="chart">
-              <svg viewBox="0 0 300 150" width="100%" role="img" aria-label="지급수수료 월별 발생액. 1월 380만원에서 10월 766만원, 11월 1,140만원으로 늘었어요"><line x1="0" y1="128" x2="300" y2="128" stroke="#EEF0F3"/><rect x="6" y="95" width="18" height="33" rx="5" fill="#E3E6EB"/><rect x="33" y="92" width="18" height="36" rx="5" fill="#E3E6EB"/><rect x="60" y="83" width="18" height="45" rx="5" fill="#E3E6EB"/><rect x="87" y="90" width="18" height="38" rx="5" fill="#E3E6EB"/><rect x="114" y="89" width="18" height="39" rx="5" fill="#E3E6EB"/><rect x="141" y="91" width="18" height="37" rx="5" fill="#E3E6EB"/><rect x="168" y="93" width="18" height="35" rx="5" fill="#E3E6EB"/><rect x="195" y="87" width="18" height="41" rx="5" fill="#E3E6EB"/><rect x="222" y="83" width="18" height="45" rx="5" fill="#E3E6EB"/><rect x="249" y="61" width="18" height="67" rx="5" fill="#A9BEFB"/><rect x="276" y="28" width="18" height="100" rx="5" fill="#3A63F3"/><rect x="246" y="2" width="54" height="20" rx="10" fill="#111318"/><text x="273" y="16" font-size="10" fill="#FFFFFF" text-anchor="middle">1,140</text><text x="15" y="144" font-size="9" fill="#6B7079" text-anchor="middle">1월</text><text x="150" y="144" font-size="9" fill="#6B7079" text-anchor="middle">6월</text><text x="285" y="144" font-size="9" fill="#6B7079" text-anchor="middle">11월</text></svg>
+              <svg viewBox="0 0 300 150" width="100%" role="img" aria-label="지급수수료 월별 발생액. 1월 380만원에서 10월 766만원, 11월 1,140만원으로 늘었어요" data-date-label="지급수수료 월별 발생액. {m-11/1:month} 380만원에서 {m-2/1:month} 766만원, {m-1/1:month} 1,140만원으로 늘었어요"><line x1="0" y1="128" x2="300" y2="128" stroke="#EEF0F3"/><rect x="6" y="95" width="18" height="33" rx="5" fill="#E3E6EB"/><rect x="33" y="92" width="18" height="36" rx="5" fill="#E3E6EB"/><rect x="60" y="83" width="18" height="45" rx="5" fill="#E3E6EB"/><rect x="87" y="90" width="18" height="38" rx="5" fill="#E3E6EB"/><rect x="114" y="89" width="18" height="39" rx="5" fill="#E3E6EB"/><rect x="141" y="91" width="18" height="37" rx="5" fill="#E3E6EB"/><rect x="168" y="93" width="18" height="35" rx="5" fill="#E3E6EB"/><rect x="195" y="87" width="18" height="41" rx="5" fill="#E3E6EB"/><rect x="222" y="83" width="18" height="45" rx="5" fill="#E3E6EB"/><rect x="249" y="61" width="18" height="67" rx="5" fill="#A9BEFB"/><rect x="276" y="28" width="18" height="100" rx="5" fill="#3A63F3"/><rect x="246" y="2" width="54" height="20" rx="10" fill="#111318"/><text x="273" y="16" font-size="10" fill="#FFFFFF" text-anchor="middle">1,140</text><text x="15" y="144" font-size="9" fill="#6B7079" text-anchor="middle" data-date="{m-11/1:month}">1월</text><text x="150" y="144" font-size="9" fill="#6B7079" text-anchor="middle" data-date="{m-6/1:month}">6월</text><text x="285" y="144" font-size="9" fill="#6B7079" text-anchor="middle" data-date="{m-1/1:month}">11월</text></svg>
             </figure>
             <div class="notice">
               <b>왜 늘었을까요</b>
@@ -322,8 +322,8 @@
             </div>
             <div class="stack stack--8">
               <h3>요약</h3>
-              <div class="fact"><span>11월 발생</span><b>₩11,400,000</b></div>
-              <div class="fact"><span>10월 발생</span><b>₩7,660,000</b></div>
+              <div class="fact"><span data-date="{m-1/1:month} 발생">11월 발생</span><b>₩11,400,000</b></div>
+              <div class="fact"><span data-date="{m-2/1:month} 발생">10월 발생</span><b>₩7,660,000</b></div>
               <div class="fact"><span>누적 매출 대비</span><b>약 9%</b></div>
             </div>
             <div class="btn-row"><a class="btn" href="settlement.html">판매처 정산</a><a class="btn btn--primary" href="account-ledger.html">계정별원장</a></div>
@@ -333,6 +333,7 @@
     </div>
   </div>
 
+  <script src="../../js/dates.js"></script>
   <script src="../../js/layout.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/form.js"></script>

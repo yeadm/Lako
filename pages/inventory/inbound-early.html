@@ -26,7 +26,7 @@
           <div>
             <nav class="subnav" data-subnav></nav>
             <h1>입고 일정</h1>
-            <p>12월 23일 수요일 13:02 기준 · 이천 물류센터 · Lako를 쓴 지 3주째</p>
+            <p><span data-date="{0:full}">12월 23일 수요일</span> 13:02 기준 · 이천 물류센터 · Lako를 쓴 지 3주째</p>
           </div>
           <div class="btn-group">
             <button class="btn" type="button">엑셀 다운로드</button>
@@ -42,7 +42,7 @@
                 <img src="../../assets/icons/truck.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">7<small> 건 · 250개</small></p>
+            <p class="card__value" data-sum-week>7<small> 건 · 250개</small></p>
           </article>
           <article class="card card--mint">
             <div class="card__head">
@@ -51,7 +51,7 @@
                 <img src="../../assets/icons/check.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">1<small> 건 · 60개</small></p>
+            <p class="card__value" data-sum-done>1<small> 건 · 60개</small></p>
           </article>
           <article class="card card--lavender">
             <div class="card__head">
@@ -60,7 +60,7 @@
                 <img src="../../assets/icons/warning.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">2<small> 건</small></p>
+            <p class="card__value" data-sum-problem>2<small> 건</small></p>
           </article>
           <article class="card card--cream">
             <div class="card__head">
@@ -69,7 +69,7 @@
                 <img src="../../assets/icons/clock.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">2<small> 건 · 50개</small></p>
+            <p class="card__value" data-sum-today>2<small> 건 · 50개</small></p>
           </article>
         </section>
 
@@ -108,9 +108,9 @@
                 <span class="weeks__item"></span>
               </div>
               <div class="milestones">
-                <div class="milestone"><b class="milestone__title is-blue-dark">3주 모았어요</b><span class="dim nowrap">12/2부터 오늘까지</span></div>
-                <div class="milestone milestone--4"><b class="milestone__title">4주 · 12/30</b><span class="dim nowrap">참고용 예상 시작</span></div>
-                <div class="milestone milestone--10"><b class="milestone__title">10주 · 2/10</b><span class="dim nowrap">품절 날짜와 추천 수량</span></div>
+                <div class="milestone"><b class="milestone__title is-blue-dark">3주 모았어요</b><span class="dim nowrap"><span data-date="{-21}">12/2</span>부터 오늘까지</span></div>
+                <div class="milestone milestone--4"><b class="milestone__title" data-date="4주 · {+7}">4주 · 12/30</b><span class="dim nowrap">참고용 예상 시작</span></div>
+                <div class="milestone milestone--10"><b class="milestone__title" data-date="10주 · {+49}">10주 · 2/10</b><span class="dim nowrap">품절 날짜와 추천 수량</span></div>
               </div>
             </div>
           </div>
@@ -146,7 +146,7 @@
               </div>
               <div class="counts">
                 <span class="count count--red"><span>지금 재고</span><b>5개</b></span>
-                <span class="count count--blue"><span>내일 입고</span><b>+20</b></span>
+                <span class="count count--blue"><span data-date="{w+1:near} 입고">내일 입고</span><b>+20</b></span>
                 <span class="count"><span class="caption caption--dark">최소 수량</span><b>30개</b></span>
               </div>
               <div class="line"><span class="is-danger medium">들어와도 5개 모자라요</span></div>
@@ -164,7 +164,7 @@
               </div>
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>0개</b></span>
-                <span class="count count--blue"><span>12/29 입고</span><b>+100</b></span>
+                <span class="count count--blue"><span data-date="{w+4:near} 입고">12/29 입고</span><b>+100</b></span>
                 <span class="count"><span class="caption caption--dark">최소 수량</span><b>미정</b></span>
               </div>
               <div class="line">
@@ -179,7 +179,7 @@
               </div>
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>0개</b></span>
-                <span class="count count--blue"><span>12/30 입고</span><b>+200</b></span>
+                <span class="count count--blue"><span data-date="{w+5:near} 입고">12/30 입고</span><b>+200</b></span>
                 <span class="count"><span class="caption caption--dark">최소 수량</span><b>미정</b></span>
               </div>
               <div class="line">
@@ -222,7 +222,7 @@
               </div>
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>11개</b></span>
-                <span class="count count--blue"><span>내일 입고</span><b>+50</b></span>
+                <span class="count count--blue"><span data-date="{w+1:near} 입고">내일 입고</span><b>+50</b></span>
                 <span class="count"><span class="caption caption--dark">최소 수량</span><b>20개</b></span>
               </div>
             </article>
@@ -233,7 +233,7 @@
               </div>
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>7개</b></span>
-                <span class="count count--blue"><span>내일 입고</span><b>+30</b></span>
+                <span class="count count--blue"><span data-date="{w+1:near} 입고">내일 입고</span><b>+30</b></span>
                 <span class="count"><span class="caption caption--dark">최소 수량</span><b>30개</b></span>
               </div>
             </article>
@@ -244,7 +244,7 @@
               </div>
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>0개</b></span>
-                <span class="count count--blue"><span>12/26 입고</span><b>+40</b></span>
+                <span class="count count--blue"><span data-date="{w+2:near} 입고">12/26 입고</span><b>+40</b></span>
                 <span class="count"><span class="caption caption--dark">최소 수량</span><b>20개</b></span>
               </div>
             </article>
@@ -254,8 +254,11 @@
     </div>
   </div>
 
+  <script src="../../js/dates.js"></script>
   <script src="../../js/layout.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/form.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/inbound-data.js"></script>
 </body>
 </html>

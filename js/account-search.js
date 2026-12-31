@@ -1,20 +1,13 @@
 /* 일반전표입력: 계정과목 찾기 창
    F2 또는 계정과목 칸으로 열고, 위아래 화살표로 고른 뒤 Enter로 넣습니다. */
 (function () {
-  const ACCOUNTS = [
-    ['101', '현금', '자산'], ['103', '보통예금', '자산'], ['108', '외상매출금', '자산'], ['146', '상품', '자산'], ['212', '비품', '자산'],
-    ['251', '외상매입금', '부채'], ['253', '미지급금', '부채'], ['255', '부가세예수금', '부채'],
-    ['331', '자본금', '자본'], ['375', '이월이익잉여금', '자본'],
-    ['401', '상품매출', '매출'], ['451', '상품매출원가', '매출원가'], ['531', '지급수수료', '제조원가'],
-    ['801', '급여', '판매관리비'], ['811', '복리후생비', '판매관리비'], ['819', '임차료', '판매관리비'], ['824', '운반비', '판매관리비'], ['831', '지급수수료', '판매관리비'],
-    ['909', '수수료수익', '영업외수익'],
-  ].map(([code, name, type]) => ({ code, name, type }));
-
   const modal = document.querySelector('[data-account-modal]');
   const input = modal.querySelector('input');
   const list = modal.querySelector('.modal__list');
   const count = modal.querySelector('.modal__count');
   const field = document.querySelector('[data-account-value]');
+  let accounts = [];
+  let empty = '데이터를 불러오는 중이에요';
   let found = [];
   let selected = '';
   let opener = null;
@@ -22,7 +15,7 @@
   function draw() {
     list.innerHTML = found.length
       ? found.map((a) => `<div class="account-row" role="option" aria-selected="${a.code === selected}" data-code="${a.code}"><span>${a.code}</span><span>${a.name}</span><span>${a.type}</span></div>`).join('')
-      : '<div class="modal__empty">검색 결과가 없습니다</div>';
+      : `<div class="modal__empty">${empty}</div>`;
     count.textContent = `${found.length}건`;
     const row = list.querySelector('[aria-selected="true"]');
     if (row) row.scrollIntoView({ block: 'nearest' });
@@ -30,11 +23,18 @@
 
   function search(keep) {
     const word = input.value.replace(/\s/g, '');
-    found = ACCOUNTS.filter((a) => a.code.startsWith(word) || a.name.includes(word));
+    found = accounts.filter((a) => a.code.startsWith(word) || a.name.includes(word));
     if (!found.some((a) => a.code === keep)) keep = found.length ? found[0].code : '';
     selected = keep;
     draw();
   }
+
+  /* 계정과목 목록: data/accounts.json */
+  loadData('accounts').then((data) => {
+    accounts = data || [];
+    empty = data ? '검색 결과가 없습니다' : DATA_ERROR;
+    if (!modal.hidden) search(field.value.split(' ')[0]);
+  });
 
   function open() {
     if (!modal.hidden) return;

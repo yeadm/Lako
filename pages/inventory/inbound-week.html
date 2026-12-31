@@ -26,7 +26,7 @@
           <div>
             <nav class="subnav" data-subnav></nav>
             <h1>입고 일정</h1>
-            <p>12월 23일 수요일 13:02 기준 · 다른 부서도 함께 보는 화면</p>
+            <p><span data-date="{0:full}">12월 23일 수요일</span> 13:02 기준 · 다른 부서도 함께 보는 화면</p>
           </div>
           <div class="btn-group">
             <button class="btn medium" type="button" data-share>이 화면 공유</button>
@@ -81,7 +81,7 @@
               <button class="filter__arrow" type="button" aria-label="다음 주" data-next>›</button>
               <button class="week-filter__today" type="button" data-this-week>이번 주</button>
             </div>
-            <b class="filter__title" data-when="search" hidden>12월 전체에서 검색</b>
+            <b class="filter__title" data-when="search" hidden>전체 일정에서 검색</b>
             <div class="segment" role="group" aria-label="보기">
               <a class="segment__link" href="inbound.html">월</a>
               <a class="segment__link" href="inbound-week.html" aria-current="page">주</a>
@@ -127,8 +127,8 @@
             <div class="overview__head"><h2 class="panel__title">먼저 확인할 입고</h2><span class="caption caption--dark" data-todo-count></span></div>
             <div data-todos></div>
           </section>
-          <section class="panel" aria-label="12월 달력">
-            <div class="overview__head"><h2 class="panel__title">12월 한눈에</h2><span class="caption caption--dark" data-month-note></span></div>
+          <section class="panel" aria-label="이번 달 달력">
+            <div class="overview__head"><h2 class="panel__title" data-date="{0:month} 한눈에">12월 한눈에</h2><span class="caption caption--dark" data-month-note></span></div>
             <div class="mini-calendar" data-month></div>
           </section>
           <section class="panel" aria-label="주별 입고 수량">
@@ -140,9 +140,12 @@
     </div>
   </div>
 
+  <script src="../../js/dates.js"></script>
   <script src="../../js/layout.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/form.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/inbound-data.js"></script>
   <script src="../../js/inbound-week.js"></script>
 </body>
 </html>

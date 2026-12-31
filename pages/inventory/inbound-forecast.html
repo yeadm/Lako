@@ -26,7 +26,7 @@
           <div>
             <nav class="subnav" data-subnav></nav>
             <h1>입고 일정</h1>
-            <p>12월 23일 수요일 13:02 기준 · 상품이 언제 품절되는지 다른 부서도 미리 볼 수 있어요</p>
+            <p><span data-date="{0:full}">12월 23일 수요일</span> 13:02 기준 · 상품이 언제 품절되는지 다른 부서도 미리 볼 수 있어요</p>
           </div>
           <div class="btn-group">
             <button class="btn" type="button">엑셀 다운로드</button>
@@ -42,7 +42,7 @@
                 <img src="../../assets/icons/truck.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">7<small> 건 · 250개</small></p>
+            <p class="card__value" data-sum-week>7<small> 건 · 250개</small></p>
           </article>
           <article class="card card--mint">
             <div class="card__head">
@@ -51,7 +51,7 @@
                 <img src="../../assets/icons/check.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">1<small> 건 · 60개</small></p>
+            <p class="card__value" data-sum-done>1<small> 건 · 60개</small></p>
           </article>
           <article class="card card--lavender">
             <div class="card__head">
@@ -60,7 +60,7 @@
                 <img src="../../assets/icons/warning.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">2<small> 건</small></p>
+            <p class="card__value" data-sum-problem>2<small> 건</small></p>
           </article>
           <article class="card card--cream">
             <div class="card__head">
@@ -69,12 +69,12 @@
                 <img src="../../assets/icons/clock.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">2<small> 건 · 50개</small></p>
+            <p class="card__value" data-sum-today>2<small> 건 · 50개</small></p>
           </article>
         </section>
 
         <section class="filter filter--calendar" aria-label="기간">
-          <b class="filter__title">1월 5일까지 2주 예상</b>
+          <b class="filter__title" data-date="{+13:long}까지 2주 예상">1월 5일까지 2주 예상</b>
           <div class="segment" role="group" aria-label="보기">
             <a class="segment__link" href="inbound.html">월</a>
             <a class="segment__link" href="inbound-week.html">주</a>
@@ -89,10 +89,10 @@
         </section>
 
         <div class="board">
-          <section class="board__column" aria-label="올해 안에 품절돼요">
+          <section class="board__column" aria-label="일주일 안에 품절돼요">
             <div class="board__head">
-              <span class="row-between"><b class="board__title">올해 안에 품절돼요</b><span class="badge badge--red board__count">2개</span></span>
-              <span class="dim small">지금 없거나, 들어와도 연말 전에 떨어져요</span>
+              <span class="row-between"><b class="board__title">일주일 안에 품절돼요</b><span class="badge badge--red board__count">2개</span></span>
+              <span class="dim small">지금 없거나, 들어와도 일주일 안에 떨어져요</span>
             </div>
             <article class="forecast">
               <div class="media">
@@ -113,16 +113,16 @@
               </div>
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>11개</b></span>
-                <span class="count count--blue"><span>내일 입고</span><b>+50</b></span>
-                <span class="count count--red"><span>품절 예상</span><b>12/30</b></span>
+                <span class="count count--blue"><span data-date="{w+1:near} 입고">내일 입고</span><b>+50</b></span>
+                <span class="count count--red"><span>품절 예상</span><b data-date="{+7}">12/30</b></span>
               </div>
               <div class="line"><span class="is-danger medium">오늘까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">220개</b></span></div>
             </article>
           </section>
-          <section class="board__column" aria-label="1월 초에 품절돼요">
+          <section class="board__column" aria-label="2주 안에 품절돼요">
             <div class="board__head">
-              <span class="row-between"><b class="board__title">1월 초에 품절돼요</b><span class="badge badge--blue board__count">4개</span></span>
-              <span class="dim small">이번에 들어와도 1월 초에 다시 떨어져요</span>
+              <span class="row-between"><b class="board__title">2주 안에 품절돼요</b><span class="badge badge--blue board__count">4개</span></span>
+              <span class="dim small">이번에 들어와도 2주 안에 다시 떨어져요</span>
             </div>
             <article class="forecast">
               <div class="media">
@@ -131,10 +131,10 @@
               </div>
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>7개</b></span>
-                <span class="count count--blue"><span>내일 입고</span><b>+30</b></span>
-                <span class="count count--red"><span>품절 예상</span><b>1/1</b></span>
+                <span class="count count--blue"><span data-date="{w+1:near} 입고">내일 입고</span><b>+30</b></span>
+                <span class="count count--red"><span>품절 예상</span><b data-date="{+9}">1/1</b></span>
               </div>
-              <div class="line"><span class="dim">12/26까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">70개</b></span></div>
+              <div class="line"><span class="dim" data-date="{w+2}까지 발주 권장">12/26까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">70개</b></span></div>
             </article>
             <article class="forecast">
               <div class="media">
@@ -143,10 +143,10 @@
               </div>
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>5개</b></span>
-                <span class="count count--blue"><span>내일 입고</span><b>+20</b></span>
-                <span class="count count--red"><span>품절 예상</span><b>1/1</b></span>
+                <span class="count count--blue"><span data-date="{w+1:near} 입고">내일 입고</span><b>+20</b></span>
+                <span class="count count--red"><span>품절 예상</span><b data-date="{+9}">1/1</b></span>
               </div>
-              <div class="line"><span class="dim">12/26까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">50개</b></span></div>
+              <div class="line"><span class="dim" data-date="{w+2}까지 발주 권장">12/26까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">50개</b></span></div>
             </article>
             <article class="forecast">
               <div class="media">
@@ -156,9 +156,9 @@
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>9개</b></span>
                 <span class="count count--blue"><span>오늘 입고</span><b>+30</b></span>
-                <span class="count count--red"><span>품절 예상</span><b>1/1</b></span>
+                <span class="count count--red"><span>품절 예상</span><b data-date="{+9}">1/1</b></span>
               </div>
-              <div class="line"><span class="dim">12/26까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">80개</b></span></div>
+              <div class="line"><span class="dim" data-date="{w+2}까지 발주 권장">12/26까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">80개</b></span></div>
             </article>
             <article class="forecast">
               <div class="media">
@@ -168,9 +168,9 @@
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>2개</b></span>
                 <span class="count count--blue"><span>오늘 입고</span><b>+20</b></span>
-                <span class="count count--red"><span>품절 예상</span><b>1/4</b></span>
+                <span class="count count--red"><span>품절 예상</span><b data-date="{+12}">1/4</b></span>
               </div>
-              <div class="line"><span class="dim">12/26까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">40개</b></span></div>
+              <div class="line"><span class="dim" data-date="{w+2}까지 발주 권장">12/26까지 발주 권장</span><span class="dim nowrap">권장 <b class="bold ink">40개</b></span></div>
             </article>
           </section>
           <section class="board__column" aria-label="들어오면 팔 수 있어요">
@@ -185,7 +185,7 @@
               </div>
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>0개</b></span>
-                <span class="count count--blue"><span>12/26 입고</span><b>+40</b></span>
+                <span class="count count--blue"><span data-date="{w+2:near} 입고">12/26 입고</span><b>+40</b></span>
                 <span class="count"><span class="caption caption--dark">입고 후</span><b>충분</b></span>
               </div>
             </article>
@@ -196,7 +196,7 @@
               </div>
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>0개</b></span>
-                <span class="count count--blue"><span>12/29 입고</span><b>+100</b></span>
+                <span class="count count--blue"><span data-date="{w+4:near} 입고">12/29 입고</span><b>+100</b></span>
                 <span class="count"><span class="caption caption--dark">입고 후</span><b>판매 시작</b></span>
               </div>
             </article>
@@ -207,7 +207,7 @@
               </div>
               <div class="counts">
                 <span class="count"><span class="caption caption--dark">지금 재고</span><b>0개</b></span>
-                <span class="count count--blue"><span>12/30 입고</span><b>+200</b></span>
+                <span class="count count--blue"><span data-date="{w+5:near} 입고">12/30 입고</span><b>+200</b></span>
                 <span class="count"><span class="caption caption--dark">입고 후</span><b>판매 시작</b></span>
               </div>
             </article>
@@ -217,8 +217,11 @@
     </div>
   </div>
 
+  <script src="../../js/dates.js"></script>
   <script src="../../js/layout.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/form.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/inbound-data.js"></script>
 </body>
 </html>

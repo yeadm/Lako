@@ -26,7 +26,7 @@
           <div>
             <nav class="subnav" data-subnav></nav>
             <h1>판매처 정산</h1>
-            <p>2026년 11월 · 장부의 매출과 실제 입금을 맞춰봐요</p>
+            <p><span data-date="{m-1/1:year} {m-1/1:month}">2026년 11월</span> · 장부의 매출과 실제 입금을 맞춰봐요</p>
           </div>
           <div class="btn-group">
             <button class="btn" type="button">정산서 올리기</button>
@@ -79,9 +79,9 @@
             <input type="search" aria-label="판매처, 주문번호" placeholder="판매처, 주문번호">
           </label>
           <select class="filter__select" aria-label="정산월">
-            <option>정산월 · 2026년 11월</option>
-            <option>2026년 10월</option>
-            <option>2026년 9월</option>
+            <option data-date="정산월 · {m-1/1:year} {m-1/1:month}">정산월 · 2026년 11월</option>
+            <option data-date="{m-2/1:year} {m-2/1:month}">2026년 10월</option>
+            <option data-date="{m-3/1:year} {m-3/1:month}">2026년 9월</option>
           </select>
           <select class="filter__select" aria-label="판매처" data-match>
             <option>판매처 · 전체 5</option>
@@ -185,14 +185,14 @@
                 </table>
               </div>
             </section>
-            <section class="note" aria-label="안내">오늘의집은 12월에 입점해서 다음 달 정산부터 나와요.</section>
+            <section class="note" aria-label="안내">오늘의집은 <span data-date="{0:month}">12월</span>에 입점해서 다음 달 정산부터 나와요.</section>
           </div>
           <aside class="aside" aria-label="상세">
             <div class="media">
               <span class="initial initial--large" aria-hidden="true">텐</span>
               <div>
                 <h2>텐바이텐</h2>
-                <p class="aside__desc">11월 정산서 · 12/10 받음</p>
+                <p class="aside__desc"><span data-date="{m-1/1:month}">11월</span> 정산서 · <span data-date="{m0/10}">12/10</span> 받음</p>
               </div>
             </div>
             <div class="notice">
@@ -220,6 +220,7 @@
     </div>
   </div>
 
+  <script src="../../js/dates.js"></script>
   <script src="../../js/layout.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/form.js"></script>

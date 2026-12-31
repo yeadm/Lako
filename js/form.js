@@ -2,14 +2,9 @@
 
 /* 기간 선택: 목록에서 고르면 날짜가 채워지고, 날짜를 고치면 '사용자 지정'이 됩니다. */
 document.querySelectorAll('[data-period]').forEach((select) => {
-  const TODAY = '2026-12-23';   /* 예시 데이터의 오늘 */
   const [from, to] = select.nextElementSibling.querySelectorAll('input[type="date"]');
 
-  const before = (days) => {
-    const date = new Date(`${TODAY}T00:00:00Z`);
-    date.setUTCDate(date.getUTCDate() - days);
-    return date.toISOString().slice(0, 10);
-  };
+  const before = (days) => Dates.iso(Dates.addDays(Dates.today, -days));
   const setRange = (start, end) => {
     from.value = start;
     to.value = end;
@@ -17,11 +12,13 @@ document.querySelectorAll('[data-period]').forEach((select) => {
     to.min = start;
   };
 
+  setRange(from.value, to.value);
+
   select.addEventListener('change', () => {
     const value = select.value;
     if (value === 'c') return;
     if (value === '1') setRange(before(1), before(1));
-    else setRange(before(Math.max(0, Number(value) - 1)), TODAY);
+    else setRange(before(Math.max(0, Number(value) - 1)), before(0));
   });
   [from, to].forEach((input) => input.addEventListener('change', () => {
     select.value = 'c';

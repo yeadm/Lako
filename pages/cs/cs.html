@@ -130,14 +130,14 @@
                   </thead>
                   <tbody>
                     <tr class="is-selected" data-group="답변 필요">
-                      <td><span class="table__title">배송이 이틀째 안 움직여요</span><span class="table__desc">김*연 · 주문 1220-0412</span></td>
+                      <td><span class="table__title">배송이 이틀째 안 움직여요</span><span class="table__desc">김*연 · 주문 <span data-date="{-3:order}">1220</span>-0412</span></td>
                       <td>배송</td>
                       <td>쿠팡</td>
                       <td><b class="is-danger">3시간</b></td>
                       <td><span class="badge badge--red">답변 필요</span></td>
                     </tr>
                     <tr data-group="답변 필요">
-                      <td><span class="table__title">플래너 모서리가 찍혀서 왔어요</span><span class="table__desc">서*민 · 주문 1219-0290</span></td>
+                      <td><span class="table__title">플래너 모서리가 찍혀서 왔어요</span><span class="table__desc">서*민 · 주문 <span data-date="{-4:order}">1219</span>-0290</span></td>
                       <td>교환</td>
                       <td>스마트스토어</td>
                       <td><b class="is-danger">2시간 10분</b></td>
@@ -151,28 +151,28 @@
                       <td><span class="badge badge--red">답변 필요</span></td>
                     </tr>
                     <tr data-group="답변 필요">
-                      <td><span class="table__title">영수증 발행 부탁드려요</span><span class="table__desc">(주)모아 · 주문 1218-0077</span></td>
+                      <td><span class="table__title">영수증 발행 부탁드려요</span><span class="table__desc">(주)모아 · 주문 <span data-date="{-5:order}">1218</span>-0077</span></td>
                       <td>증빙</td>
                       <td>자사몰</td>
                       <td>40분</td>
                       <td><span class="badge badge--red">답변 필요</span></td>
                     </tr>
                     <tr data-group="답변 필요">
-                      <td><span class="table__title">주소를 바꾸고 싶어요</span><span class="table__desc">윤*라 · 주문 1223-0298</span></td>
+                      <td><span class="table__title">주소를 바꾸고 싶어요</span><span class="table__desc">윤*라 · 주문 <span data-date="{0:order}">1223</span>-0298</span></td>
                       <td>주문 변경</td>
                       <td>쿠팡</td>
                       <td>12분</td>
                       <td><span class="badge badge--red">답변 필요</span></td>
                     </tr>
                     <tr data-group="처리 중">
-                      <td><span class="table__title">젤펜 반품 접수했어요</span><span class="table__desc">강*수 · 주문 1217-0145</span></td>
+                      <td><span class="table__title">젤펜 반품 접수했어요</span><span class="table__desc">강*수 · 주문 <span data-date="{-6:order}">1217</span>-0145</span></td>
                       <td>반품</td>
                       <td>쿠팡</td>
                       <td><span class="muted">–</span></td>
                       <td><span class="badge badge--blue">회수 중</span></td>
                     </tr>
                     <tr data-group="처리 중">
-                      <td><span class="table__title">색상을 크림으로 바꿔 주세요</span><span class="table__desc">문*희 · 주문 1222-0503</span></td>
+                      <td><span class="table__title">색상을 크림으로 바꿔 주세요</span><span class="table__desc">문*희 · 주문 <span data-date="{-1:order}">1222</span>-0503</span></td>
                       <td>교환</td>
                       <td>29CM</td>
                       <td><span class="muted">–</span></td>
@@ -195,10 +195,10 @@
                 <p class="aside__desc">쿠팡 · 2027 데스크 플래너 · 네이비</p>
               </div>
             </div>
-            <div class="message"><span class="message__text">21일에 출발했다고 나오는데 이틀째 그대로예요. 선물이라 25일 전에 받아야 해요.</span><span class="message__time">오늘 10:02</span></div>
+            <div class="message"><span class="message__text"><span data-date="{-2:day}">21일</span>에 출발했다고 나오는데 이틀째 그대로예요. 선물이라 <span data-date="{+2:day}">25일</span> 전에 받아야 해요.</span><span class="message__time">오늘 10:02</span></div>
             <div class="notice">
               <b>주문 상황</b>
-              <p>이천 터미널에서 38시간째 멈춰 있어요. 네이비는 12/24 오전에 30개가 들어와요.</p>
+              <p>이천 터미널에서 38시간째 멈춰 있어요. 네이비는 <span data-date="{w+1}">12/24</span> 오전에 30개가 들어와요.</p>
             </div>
             <label class="field">
               추천 답변
@@ -214,6 +214,7 @@
     </div>
   </div>
 
+  <script src="../../js/dates.js"></script>
   <script src="../../js/layout.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/form.js"></script>

@@ -26,7 +26,7 @@
           <div>
             <nav class="subnav" data-subnav></nav>
             <h1>재고 수불부</h1>
-            <p>기초 + 입고 − 출고 ± 조정 = 기말 · 12월 1일 ~ 23일</p>
+            <p>기초 + 입고 − 출고 ± 조정 = 기말 · <span data-date="{w-19:long} ~ {0:long}">12월 1일 ~ 23일</span></p>
           </div>
           <div class="btn-group">
             <button class="btn" type="button">인쇄</button>
@@ -42,7 +42,7 @@
                 <img src="../../assets/icons/box.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">142<small> 개 · 12/1</small></p>
+            <p class="card__value">142<small data-date=" 개 · {w-19}"> 개 · 12/1</small></p>
           </article>
           <article class="card card--mint">
             <div class="card__head">
@@ -69,7 +69,7 @@
                 <img src="../../assets/icons/lock.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">34<small> 개 · 12/23</small></p>
+            <p class="card__value">34<small data-date=" 개 · {0}"> 개 · 12/23</small></p>
           </article>
         </section>
 
@@ -87,9 +87,9 @@
             <option value="c" selected>사용자 지정</option>
           </select>
           <div class="filter__period" role="group" aria-label="조회 기간">
-            <input type="date" aria-label="시작일" value="2026-12-01" max="2026-12-23">
+            <input type="date" aria-label="시작일" data-date="{w-19:iso}">
             <span class="muted">~</span>
-            <input type="date" aria-label="종료일" value="2026-12-23" min="2026-12-01">
+            <input type="date" aria-label="종료일" data-date="{0:iso}">
           </div>
           <select class="filter__select" aria-label="물류센터">
             <option>전체 창고</option>
@@ -204,7 +204,7 @@
             </section>
             <section class="note note--action" aria-label="회계 연결">
               <span class="stack stack--3">
-                <b class="bold">11월 수불부와 회계 장부가 <b class="is-danger">₩1,240,000</b> 달라요</b>
+                <b class="bold"><span data-date="{m-1/1:month}">11월</span> 수불부와 회계 장부가 <b class="is-danger">₩1,240,000</b> 달라요</b>
                 <span class="dim">수불부 ₩43,310,000 · 장부(146 상품) ₩44,550,000</span>
               </span>
               <a class="btn btn--small" href="../accounting/closing.html">월마감에서 확인</a>
@@ -219,14 +219,14 @@
               </div>
             </div>
             <div class="stack stack--10">
-              <h3>12월 움직임</h3>
+              <h3>기간 안 움직임</h3>
               <ol class="timeline">
-                <li class="timeline__item"><span class="timeline__dot timeline__dot--now" aria-hidden="true"></span><span class="timeline__text"><span>12/22~12/23 출고 −63</span><span class="muted nowrap">11</span></span></li>
-                <li class="timeline__item"><span class="timeline__dot timeline__dot--now" aria-hidden="true"></span><span class="timeline__text"><span>12/22 입고 +60 · 가람문구</span><span class="muted nowrap">74</span></span></li>
-                <li class="timeline__item"><span class="timeline__dot timeline__dot--problem" aria-hidden="true"></span><span class="timeline__text"><span class="is-danger bold">12/18 실사 조정 −2 · 파손</span><span class="muted nowrap">14</span></span></li>
-                <li class="timeline__item"><span class="timeline__dot timeline__dot--now" aria-hidden="true"></span><span class="timeline__text"><span>12/2~12/17 출고 −140</span><span class="muted nowrap">16</span></span></li>
-                <li class="timeline__item"><span class="timeline__dot timeline__dot--now" aria-hidden="true"></span><span class="timeline__text"><span>12/2 입고 +120 · 가람문구</span><span class="muted nowrap">156</span></span></li>
-                <li class="timeline__item"><span class="timeline__dot" aria-hidden="true"></span><span class="timeline__text"><span>12/1 기초</span><span class="muted nowrap">36</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot timeline__dot--now" aria-hidden="true"></span><span class="timeline__text"><span data-date="{w-1}~{0} 출고 −63">12/22~12/23 출고 −63</span><span class="muted nowrap">11</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot timeline__dot--now" aria-hidden="true"></span><span class="timeline__text"><span data-date="{w-1} 입고 +60 · 가람문구">12/22 입고 +60 · 가람문구</span><span class="muted nowrap">74</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot timeline__dot--problem" aria-hidden="true"></span><span class="timeline__text"><span class="is-danger bold" data-date="{w-4} 실사 조정 −2 · 파손">12/18 실사 조정 −2 · 파손</span><span class="muted nowrap">14</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot timeline__dot--now" aria-hidden="true"></span><span class="timeline__text"><span data-date="{w-18}~{w-5} 출고 −140">12/2~12/17 출고 −140</span><span class="muted nowrap">16</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot timeline__dot--now" aria-hidden="true"></span><span class="timeline__text"><span data-date="{w-18} 입고 +120 · 가람문구">12/2 입고 +120 · 가람문구</span><span class="muted nowrap">156</span></span></li>
+                <li class="timeline__item"><span class="timeline__dot" aria-hidden="true"></span><span class="timeline__text"><span data-date="{w-19} 기초">12/1 기초</span><span class="muted nowrap">36</span></span></li>
               </ol>
             </div>
             <div class="btn-row"><a class="btn" href="inbound.html">입고 내역</a></div>
@@ -236,6 +236,7 @@
     </div>
   </div>
 
+  <script src="../../js/dates.js"></script>
   <script src="../../js/layout.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/form.js"></script>

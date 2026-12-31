@@ -1,13 +1,10 @@
 /* 재고 검증: 모자란 재고를 판매처별로 나눕니다.
    출고기한이 빠른 순서로 먼저 채우고, 담당자가 고친 판매처를 우선합니다. */
-(function () {
-  const STOCK = 7;
-  const ORDERS = [
-    { name: '쿠팡', meta: '· 4건 · 오늘', qty: 4 },
-    { name: '스마트스토어', meta: '· 5건', qty: 5 },
-    { name: '텐바이텐', meta: '· 3건 · 12/26', qty: 3 },
-  ];
+(async function () {
   const root = document.querySelector('[data-allocation]');
+  const data = await loadData('allocation');   /* data/allocation.json */
+  if (!data) { root.innerHTML = DATA_ERROR; return; }
+  const { stock: STOCK, orders: ORDERS } = data;
 
   function allocate(first, amount) {
     let rest = STOCK;
@@ -35,7 +32,7 @@
     ${ORDERS.map((order, i) => `
       <div class="allocation">
         <div>
-          <div>${order.name} <span class="muted">${order.meta}</span></div>
+          <div>${order.name} <span class="muted">· ${Dates.fill(order.meta)}</span></div>
           <div class="allocation__state">
             <span data-hold></span>
             <button class="link-button" type="button" data-first="${i}" aria-label="${order.name} 주문 먼저 보내기">먼저 보내기</button>

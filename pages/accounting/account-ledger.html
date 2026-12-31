@@ -29,7 +29,7 @@
             <div>
               <nav class="subnav" data-subnav></nav>
               <h1>계정별원장</h1>
-              <p>831 지급수수료 · 2026년 11월</p>
+              <p>831 지급수수료 · <span data-date="{m-1/1:year} {m-1/1:month}">2026년 11월</span></p>
             </div>
             <div class="btn-group">
               <button class="btn" type="button"><kbd>F9</kbd>인쇄</button>
@@ -56,7 +56,7 @@
             </article>
             <article class="card card--mint">
               <div class="card__head">
-                <span>11월 발생</span>
+                <span data-date="{m-1/1:month} 발생">11월 발생</span>
                 <span class="card__icon" aria-hidden="true">
                   <img
                     src="../../assets/icons/won.svg"
@@ -86,7 +86,7 @@
             </article>
             <article class="card card--cream">
               <div class="card__head">
-                <span>11월 말 잔액</span>
+                <span data-date="{m-1/1:month} 말 잔액">11월 말 잔액</span>
                 <span class="card__icon" aria-hidden="true">
                   <img
                     src="../../assets/icons/lock.svg"
@@ -143,15 +143,13 @@
               <input
                 type="date"
                 aria-label="시작일"
-                value="2026-11-01"
-                max="2026-11-30"
+                data-date="{m-1/1:iso}"
               />
               <span class="muted">~</span>
               <input
                 type="date"
                 aria-label="종료일"
-                value="2026-11-30"
-                min="2026-11-01"
+                data-date="{m-1/end:iso}"
               />
             </div>
             <select class="filter__select" aria-label="거래처" data-match>
@@ -216,7 +214,7 @@
                     </thead>
                     <tbody>
                       <tr data-group="전체">
-                        <td>11/01</td>
+                        <td data-date="{m-1/1:short2}">11/01</td>
                         <td></td>
                         <td><span class="muted">전월 이월</span></td>
                         <td></td>
@@ -225,18 +223,18 @@
                         <td class="num">47,560,000</td>
                       </tr>
                       <tr data-group="전체">
-                        <td>11/05</td>
+                        <td data-date="{m-1/5:short2}">11/05</td>
                         <td>
                           <a class="table__link" href="voucher.html">00041</a>
                         </td>
-                        <td>쿠팡 11월 1차 판매 수수료</td>
+                        <td data-date="쿠팡 {m-1/1:month} 1차 판매 수수료">쿠팡 11월 1차 판매 수수료</td>
                         <td>쿠팡</td>
                         <td class="num">4,120,000</td>
                         <td class="num"></td>
                         <td class="num">51,680,000</td>
                       </tr>
                       <tr data-group="전체">
-                        <td>11/10</td>
+                        <td data-date="{m-1/10:short2}">11/10</td>
                         <td>
                           <a class="table__link" href="voucher.html">00098</a>
                         </td>
@@ -247,7 +245,7 @@
                         <td class="num">53,990,000</td>
                       </tr>
                       <tr data-group="전체">
-                        <td>11/15</td>
+                        <td data-date="{m-1/15:short2}">11/15</td>
                         <td>
                           <a class="table__link" href="voucher.html">00157</a>
                         </td>
@@ -258,18 +256,18 @@
                         <td class="num">55,860,000</td>
                       </tr>
                       <tr data-group="전체">
-                        <td>11/20</td>
+                        <td data-date="{m-1/20:short2}">11/20</td>
                         <td>
                           <a class="table__link" href="voucher.html">00214</a>
                         </td>
-                        <td>쿠팡 11월 2차 판매 수수료</td>
+                        <td data-date="쿠팡 {m-1/1:month} 2차 판매 수수료">쿠팡 11월 2차 판매 수수료</td>
                         <td>쿠팡</td>
                         <td class="num">2,460,000</td>
                         <td class="num"></td>
                         <td class="num">58,320,000</td>
                       </tr>
                       <tr data-group="전체">
-                        <td>11/25</td>
+                        <td data-date="{m-1/25:short2}">11/25</td>
                         <td>
                           <a class="table__link" href="voucher.html">00271</a>
                         </td>
@@ -280,7 +278,7 @@
                         <td class="num">58,730,000</td>
                       </tr>
                       <tr data-group="전체">
-                        <td>11/30</td>
+                        <td data-date="{m-1/end:short2}">11/30</td>
                         <td>
                           <a class="table__link" href="voucher.html">00309</a>
                         </td>
@@ -321,7 +319,7 @@
                   viewBox="0 0 300 150"
                   width="100%"
                   role="img"
-                  aria-label="지급수수료 월별 발생액. 1월 380만원에서 10월 766만원, 11월 1,140만원으로 늘었어요"
+                  aria-label="지급수수료 월별 발생액. 1월 380만원에서 10월 766만원, 11월 1,140만원으로 늘었어요" data-date-label="지급수수료 월별 발생액. {m-11/1:month} 380만원에서 {m-2/1:month} 766만원, {m-1/1:month} 1,140만원으로 늘었어요"
                 >
                   <line x1="0" y1="128" x2="300" y2="128" stroke="#EEF0F3" />
                   <rect
@@ -434,8 +432,7 @@
                     y="144"
                     font-size="9"
                     fill="#6B7079"
-                    text-anchor="middle"
-                  >
+                    text-anchor="middle" data-date="{m-11/1:month}">
                     1월
                   </text>
                   <text
@@ -443,8 +440,7 @@
                     y="144"
                     font-size="9"
                     fill="#6B7079"
-                    text-anchor="middle"
-                  >
+                    text-anchor="middle" data-date="{m-6/1:month}">
                     6월
                   </text>
                   <text
@@ -452,8 +448,7 @@
                     y="144"
                     font-size="9"
                     fill="#6B7079"
-                    text-anchor="middle"
-                  >
+                    text-anchor="middle" data-date="{m-1/1:month}">
                     11월
                   </text>
                 </svg>
@@ -484,6 +479,7 @@
       </div>
     </div>
 
+    <script src="../../js/dates.js"></script>
     <script src="../../js/layout.js"></script>
     <script src="../../js/tabs.js"></script>
     <script src="../../js/form.js"></script>

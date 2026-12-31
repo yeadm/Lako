@@ -24,7 +24,7 @@
         <div class="page-head">
           <div>
             <h1>오늘 먼저 볼 일</h1>
-            <p>12월 23일 수요일 · 13:02 · 이천 물류센터</p>
+            <p><span data-date="{0:full}">12월 23일 수요일</span> · 13:02 · 이천 물류센터</p>
           </div>
           <a class="btn btn--primary" href="fulfillment/stock-check.html">재고 검증 이어서 하기</a>
         </div>
@@ -35,7 +35,7 @@
             <p class="card__value">2<small> 건 · 다음 14:00</small></p>
           </article>
           <article class="card card--mint">
-            <div class="card__head">11월 마감 검증 통과<span class="card__icon" aria-hidden="true"><img src="../assets/icons/check.svg" width="18" height="18" alt=""></span></div>
+            <div class="card__head"><span data-date="{m-1/1:month} 마감 검증 통과">11월 마감 검증 통과</span><span class="card__icon" aria-hidden="true"><img src="../assets/icons/check.svg" width="18" height="18" alt=""></span></div>
             <p class="card__value">9<small> / 12 항목</small></p>
           </article>
           <article class="card card--lavender">
@@ -117,9 +117,9 @@
                   </tr>
                   <tr data-group="전체,회계">
                     <td><span class="badge badge--dark">회계</span></td>
-                    <td><span class="table__title">11월 마감 전 처리할 항목 3개</span><span class="table__desc">재고자산 · 입고 확정 · 판매처 정산</span></td>
+                    <td><span class="table__title" data-date="{m-1/1:month} 마감 전 처리할 항목 3개">11월 마감 전 처리할 항목 3개</span><span class="table__desc">재고자산 · 입고 확정 · 판매처 정산</span></td>
                     <td>정산·회계</td>
-                    <td>12/24 (D-1)</td>
+                    <td data-date="{w+1} (D-{w+1:left})">12/24 (D-1)</td>
                     <td><a class="table__link" href="accounting/closing.html">월마감 →</a></td>
                   </tr>
                   </tbody>
@@ -160,7 +160,7 @@
             <div class="facts">
               <h3>물류에서 회계로</h3>
               <div class="fact"><span>입고 → 매입전표</span><b>확정 대기 2건</b></div>
-              <div class="fact"><span>재고 차이 → 11월 마감</span><b class="is-danger">₩1,240,000</b></div>
+              <div class="fact"><span data-date="재고 차이 → {m-1/1:month} 마감">재고 차이 → 11월 마감</span><b class="is-danger">₩1,240,000</b></div>
               <div class="fact"><span>판매처 정산 차이</span><b class="is-danger">₩86,400</b></div>
             </div>
             <div class="btn-row">
@@ -173,6 +173,7 @@
     </div>
   </div>
 
+  <script src="../js/dates.js"></script>
   <script src="../js/layout.js"></script>
   <script src="../js/tabs.js"></script>
 </body>

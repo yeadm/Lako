@@ -95,6 +95,14 @@ b.forecast__title { font-weight: 600; }
 .inbound__count small { font-size: 13px; font-weight: 400; color: var(--gray-700); }
 .inbound__memo { padding-top: 8px; border-top: 1px solid var(--gray-200); font-size: 12px; color: var(--gray-700); }
 .inbound--problem .inbound__memo { color: var(--red); }
+/* 일요일까지 7칸일 때: 카드가 좁아지니 줄을 나눕니다 */
+.week--7 { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.week--7 .week__day { padding: 14px 8px 8px; }
+.week--7 .inbound { padding: 11px; }
+.week--7 .inbound__head { flex-wrap: wrap; }
+.week--7 .inbound__head b { white-space: nowrap; }
+.week--7 .inbound__name { word-break: keep-all; }
+.week--7 .inbound__count { flex-direction: column; gap: 0; }
 .results { display: flex; flex-direction: column; gap: 14px; }
 .results__title { font-size: 18px; font-weight: 600; }
 .results__title small { font-size: 14px; font-weight: 400; color: var(--gray-700); }

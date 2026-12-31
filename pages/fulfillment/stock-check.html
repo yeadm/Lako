@@ -26,7 +26,7 @@
           <div>
             <nav class="subnav" data-subnav></nav>
             <h1>발주 전 재고 검증</h1>
-            <p>12월 23일 2차 발주 · 이천 물류센터 · 마감 14:00</p>
+            <p><span data-date="{0:long}">12월 23일</span> 2차 발주 · 이천 물류센터 · 마감 14:00</p>
           </div>
           <div class="btn-row">
             <button class="btn" type="button">엑셀 다운로드</button>
@@ -88,9 +88,9 @@
           </select>
           <div class="filter__period" role="group" aria-label="조회 기간">
             <span>주문일</span>
-            <input type="date" aria-label="시작일" value="2026-12-23" max="2026-12-23">
+            <input type="date" aria-label="시작일" data-date="{0:iso}">
             <span class="muted">~</span>
-            <input type="date" aria-label="종료일" value="2026-12-23" min="2026-12-23">
+            <input type="date" aria-label="종료일" data-date="{0:iso}">
           </div>
           <select class="filter__select" aria-label="판매처">
             <option>판매처 · 전체 6</option>
@@ -179,15 +179,15 @@
                   </tr>
                   <tr data-group="전체,부족" data-qty="4">
                     <td><input type="checkbox" aria-label="형광펜 선택"></td>
-                    <td><div class="media"><span class="initial">HL</span><div><span class="table__title">형광펜 · 5색 세트</span><span class="table__desc">12/23 입고 20개</span></div></div></td>
+                    <td><div class="media"><span class="initial">HL</span><div><span class="table__title">형광펜 · 5색 세트</span><span class="table__desc" data-date="{0} 입고 20개">12/23 입고 20개</span></div></div></td>
                     <td class="num">4</td>
                     <td class="num">2</td>
                     <td><span class="badge badge--red">부족 2</span></td>
-                    <td>전량 보류 (12/23 입고)</td>
+                    <td data-date="전량 보류 ({0} 입고)">전량 보류 (12/23 입고)</td>
                   </tr>
                   <tr data-group="전체,품절" data-qty="5">
                     <td><input type="checkbox" aria-label="스티커 팩 선택"></td>
-                    <td><div class="media"><span class="initial">ST</span><div><span class="table__title">다이어리 스티커 팩 · 겨울</span><span class="table__desc">12/26 입고 40개</span></div></div></td>
+                    <td><div class="media"><span class="initial">ST</span><div><span class="table__title">다이어리 스티커 팩 · 겨울</span><span class="table__desc" data-date="{w+2} 입고 40개">12/26 입고 40개</span></div></div></td>
                     <td class="num">5</td>
                     <td class="num">0</td>
                     <td><span class="badge">품절</span></td>
@@ -214,7 +214,7 @@
             </div>
             <div class="notice">
               <b>추천 이유</b>
-              <p>연말 플래너 시즌이라 주문이 몰렸어요. 5개가 부족하지만 12/24에 30개가 들어와요. 출고기한이 오늘인 주문부터 7개를 먼저 보내요.</p>
+              <p>플래너 시즌이라 주문이 몰렸어요. 5개가 부족하지만 <span data-date="{w+1}">12/24</span>에 30개가 들어와요. 출고기한이 오늘인 주문부터 7개를 먼저 보내요.</p>
             </div>
             <div class="stack stack--8">
               <div class="line"><span class="muted">가용 7 / 주문 12</span><span class="is-danger bold">5개 부족</span></div>
@@ -227,7 +227,7 @@
             <div class="stack stack--8">
               <h3>보류 주문은</h3>
               <div class="chips" role="radiogroup" aria-label="보류 주문 처리">
-                <button class="chip" type="button" role="radio" aria-checked="true">12/24 입고 후 출고</button>
+                <button class="chip" type="button" role="radio" aria-checked="true" data-date="{w+1} 입고 후 출고">12/24 입고 후 출고</button>
                 <button class="chip" type="button" role="radio" aria-checked="false">지연 안내</button>
                 <button class="chip" type="button" role="radio" aria-checked="false">품절 처리</button>
               </div>
@@ -239,9 +239,11 @@
     </div>
   </div>
 
+  <script src="../../js/dates.js"></script>
   <script src="../../js/layout.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/form.js"></script>
+  <script src="../../js/data.js"></script>
   <script src="../../js/stock-check.js"></script>
 </body>
 </html>

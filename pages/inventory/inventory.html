@@ -26,7 +26,7 @@
           <div>
             <nav class="subnav" data-subnav></nav>
             <h1>재고현황</h1>
-            <p>12월 23일 13:02 기준 · 이천 물류센터 · 예측은 최근 10주와 작년 같은 시기 판매로 계산</p>
+            <p><span data-date="{0:long}">12월 23일</span> 13:02 기준 · 이천 물류센터 · 예측은 최근 10주와 작년 같은 시기 판매로 계산</p>
           </div>
           <div class="btn-group">
             <button class="btn" type="button">엑셀 다운로드</button>
@@ -135,7 +135,7 @@
                     <tr data-group="확인 필요,전체">
                       <td><div class="media"><span class="initial" aria-hidden="true">ST</span><div><span class="table__title">다이어리 스티커 팩 · 겨울</span><span class="table__desc">ST-WT</span></div></div></td>
                       <td class="num">0</td>
-                      <td class="num">40 <span class="muted">· 12/26</span></td>
+                      <td class="num">40 <span class="muted">· <span data-date="{w+2}">12/26</span></span></td>
                       <td class="num">45</td>
                       <td><span class="badge badge--red">지금 품절</span></td>
                       <td class="num"><b>20개</b></td>
@@ -143,25 +143,25 @@
                     <tr data-group="확인 필요,전체">
                       <td><div class="media"><span class="initial" aria-hidden="true">GP</span><div><span class="table__title">젤펜 0.5 · 블랙 10입</span><span class="table__desc">GP05-BK10</span></div></div></td>
                       <td class="num">11</td>
-                      <td class="num">50 <span class="muted">· 12/24</span></td>
+                      <td class="num">50 <span class="muted">· <span data-date="{w+1}">12/24</span></span></td>
                       <td class="num">240</td>
-                      <td><span class="badge badge--red">12/30 · 7일 뒤</span></td>
+                      <td><span class="badge badge--red" data-date="{+7} · 7일 뒤">12/30 · 7일 뒤</span></td>
                       <td class="num"><b>220개</b></td>
                     </tr>
                     <tr class="is-selected" data-group="확인 필요,전체">
                       <td><div class="media"><span class="initial" aria-hidden="true">DP</span><div><span class="table__title">2027 데스크 플래너 · 네이비</span><span class="table__desc">DP27-NV</span></div></div></td>
                       <td class="num">7</td>
-                      <td class="num">30 <span class="muted">· 12/24</span></td>
+                      <td class="num">30 <span class="muted">· <span data-date="{w+1}">12/24</span></span></td>
                       <td class="num">90</td>
-                      <td><span class="badge badge--red">1/1 · 9일 뒤</span></td>
+                      <td><span class="badge badge--red" data-date="{+9} · 9일 뒤">1/1 · 9일 뒤</span></td>
                       <td class="num"><b>70개</b></td>
                     </tr>
                     <tr data-group="확인 필요,전체">
                       <td><div class="media"><span class="initial" aria-hidden="true">DP</span><div><span class="table__title">2027 데스크 플래너 · 크림</span><span class="table__desc">DP27-CR</span></div></div></td>
                       <td class="num">5</td>
-                      <td class="num">20 <span class="muted">· 12/24</span></td>
+                      <td class="num">20 <span class="muted">· <span data-date="{w+1}">12/24</span></span></td>
                       <td class="num">60</td>
-                      <td><span class="badge badge--red">1/1 · 9일 뒤</span></td>
+                      <td><span class="badge badge--red" data-date="{+9} · 9일 뒤">1/1 · 9일 뒤</span></td>
                       <td class="num"><b>50개</b></td>
                     </tr>
                     <tr data-group="확인 필요,전체">
@@ -169,7 +169,7 @@
                       <td class="num">9</td>
                       <td class="num">30 <span class="muted">· 오늘</span></td>
                       <td class="num">100</td>
-                      <td><span class="badge badge--red">1/1 · 9일 뒤</span></td>
+                      <td><span class="badge badge--red" data-date="{+9} · 9일 뒤">1/1 · 9일 뒤</span></td>
                       <td class="num"><b>80개</b></td>
                     </tr>
                     <tr data-group="확인 필요,전체">
@@ -177,7 +177,7 @@
                       <td class="num">2</td>
                       <td class="num">20 <span class="muted">· 오늘</span></td>
                       <td class="num">45</td>
-                      <td><span class="badge badge--red">1/4 · 12일 뒤</span></td>
+                      <td><span class="badge badge--red" data-date="{+12} · 12일 뒤">1/4 · 12일 뒤</span></td>
                       <td class="num"><b>40개</b></td>
                     </tr>
                   </tbody>
@@ -215,6 +215,7 @@
     </div>
   </div>
 
+  <script src="../../js/dates.js"></script>
   <script src="../../js/layout.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/form.js"></script>

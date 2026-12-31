@@ -26,7 +26,7 @@
           <div>
             <nav class="subnav" data-subnav></nav>
             <h1>발주서 전송</h1>
-            <p>12월 23일 2차 발주 · 검증을 통과한 주문만 보내요 · 마감 14:00</p>
+            <p><span data-date="{0:long}">12월 23일</span> 2차 발주 · 검증을 통과한 주문만 보내요 · 마감 14:00</p>
           </div>
           <div class="btn-group">
             <button class="btn" type="button">발주서 미리보기</button>
@@ -152,7 +152,7 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td>12/23 1차</td>
+                      <td data-date="{0} 1차">12/23 1차</td>
                       <td class="num">318</td>
                       <td class="num">427</td>
                       <td>오늘 08:30</td>
@@ -160,7 +160,7 @@
                       <td><span class="badge">접수 완료</span></td>
                     </tr>
                     <tr>
-                      <td>12/22 2차</td>
+                      <td data-date="{-1} 2차">12/22 2차</td>
                       <td class="num">1,092</td>
                       <td class="num">1,530</td>
                       <td>어제 13:41</td>
@@ -168,7 +168,7 @@
                       <td><span class="badge">접수 완료</span></td>
                     </tr>
                     <tr>
-                      <td>12/22 1차</td>
+                      <td data-date="{-1} 1차">12/22 1차</td>
                       <td class="num">296</td>
                       <td class="num">388</td>
                       <td>어제 08:30</td>
@@ -212,6 +212,7 @@
     </div>
   </div>
 
+  <script src="../../js/dates.js"></script>
   <script src="../../js/layout.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/form.js"></script>

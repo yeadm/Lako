@@ -214,6 +214,11 @@
 .note__label { margin-right: 8px; font-weight: 600; color: var(--ink); }
 .note--action { padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; line-height: inherit; color: var(--ink); }
 
+/* 데이터를 불러오지 못했을 때 */
+.load-error { grid-column: 1 / -1; padding: 24px; text-align: center; font-size: 13px; line-height: 1.6; color: var(--gray-700); word-break: keep-all; }
+.load-error b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.load-error p { margin-top: 4px; }
+
 /* 창 (모달) */
 .modal { position: fixed; inset: 0; z-index: 10; padding: 20px; display: grid; place-items: center; overflow-y: auto; background: rgba(17, 19, 24, .45); }
 .modal__box { width: 100%; max-width: 560px; overflow: hidden; border-radius: var(--radius-panel); background: var(--white); box-shadow: 0 20px 60px rgba(17, 19, 24, .28); }

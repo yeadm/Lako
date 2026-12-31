@@ -26,7 +26,7 @@
           <div>
             <nav class="subnav" data-subnav></nav>
             <h1>주문 수집</h1>
-            <p>12월 23일 2차 발주 · 30분마다 자동 수집 · 마지막 13:00</p>
+            <p><span data-date="{0:long}">12월 23일</span> 2차 발주 · 30분마다 자동 수집 · 마지막 13:00</p>
           </div>
           <div class="btn-group">
             <button class="btn" type="button">수동 주문 등록</button>
@@ -88,9 +88,9 @@
           </select>
           <div class="filter__period" role="group" aria-label="조회 기간">
             <span>수집일</span>
-            <input type="date" aria-label="시작일" value="2026-12-23" max="2026-12-23">
+            <input type="date" aria-label="시작일" data-date="{0:iso}">
             <span class="muted">~</span>
-            <input type="date" aria-label="종료일" value="2026-12-23" min="2026-12-23">
+            <input type="date" aria-label="종료일" data-date="{0:iso}">
           </div>
           <select class="filter__select" aria-label="판매처" data-match>
             <option>판매처 · 전체 6</option>
@@ -202,7 +202,7 @@
               <span class="initial initial--large" aria-hidden="true">오</span>
               <div>
                 <h2>오늘의집</h2>
-                <p class="aside__desc">API 연동 · 12월 입점</p>
+                <p class="aside__desc">API 연동 · <span data-date="{0:month}">12월</span> 입점</p>
               </div>
             </div>
             <div class="notice">
@@ -234,6 +234,7 @@
     </div>
   </div>
 
+  <script src="../../js/dates.js"></script>
   <script src="../../js/layout.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/form.js"></script>

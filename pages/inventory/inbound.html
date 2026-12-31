@@ -26,7 +26,7 @@
           <div>
             <nav class="subnav" data-subnav></nav>
             <h1>입고 일정</h1>
-            <p>12월 23일 수요일 13:02 기준 · 이천 물류센터</p>
+            <p><span data-date="{0:full}">12월 23일 수요일</span> 13:02 기준 · 이천 물류센터</p>
           </div>
           <div class="btn-group">
             <button class="btn" type="button">엑셀 다운로드</button>
@@ -42,7 +42,7 @@
                 <img src="../../assets/icons/truck.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">7<small> 건 · 250개</small></p>
+            <p class="card__value" data-sum-week>7<small> 건 · 250개</small></p>
           </article>
           <article class="card card--mint">
             <div class="card__head">
@@ -51,7 +51,7 @@
                 <img src="../../assets/icons/check.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">1<small> 건 · 60개</small></p>
+            <p class="card__value" data-sum-done>1<small> 건 · 60개</small></p>
           </article>
           <article class="card card--lavender">
             <div class="card__head">
@@ -60,7 +60,7 @@
                 <img src="../../assets/icons/warning.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">2<small> 건</small></p>
+            <p class="card__value" data-sum-problem>2<small> 건</small></p>
           </article>
           <article class="card card--cream">
             <div class="card__head">
@@ -69,14 +69,14 @@
                 <img src="../../assets/icons/clock.svg" width="18" height="18" alt="">
               </span>
             </div>
-            <p class="card__value">2<small> 건 · 50개</small></p>
+            <p class="card__value" data-sum-today>2<small> 건 · 50개</small></p>
           </article>
         </section>
 
         <section class="filter filter--calendar" aria-label="기간">
-          <button class="filter__arrow" type="button" aria-label="이전">‹</button>
-          <b class="filter__title">2026년 12월</b>
-          <button class="filter__arrow" type="button" aria-label="다음">›</button>
+          <button class="filter__arrow" type="button" aria-label="이전 달" data-prev>‹</button>
+          <b class="filter__title" data-date="{0:year} {0:month}" data-month-title>2026년 12월</b>
+          <button class="filter__arrow" type="button" aria-label="다음 달" data-next>›</button>
           <div class="segment" role="group" aria-label="보기">
             <a class="segment__link" href="inbound.html" aria-current="page">월</a>
             <a class="segment__link" href="inbound-week.html">주</a>
@@ -102,128 +102,19 @@
 
         <section class="calendar" aria-label="월간 입고 달력">
           <div class="calendar__weekdays"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span class="is-danger">일</span></div>
-          <div class="calendar__week">
-            <div class="calendar__day calendar__day--other"><span class="calendar__date"><span class="calendar__num muted">30</span></span></div>
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">1</span></span></div>
-            <div class="calendar__day">
-              <span class="calendar__date"><span class="calendar__num">2</span></span>
-              <span class="delivery delivery--done"><span>✓ 젤펜 블랙</span><b class="bold">120</b></span>
-            </div>
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">3</span></span></div>
-            <div class="calendar__day">
-              <span class="calendar__date"><span class="calendar__num">4</span></span>
-              <span class="delivery delivery--done"><span>✓ 노트 A5</span><b class="bold">80</b></span>
-            </div>
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">5</span></span></div>
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num is-danger">6</span></span></div>
-          </div>
-          <div class="calendar__week">
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">7</span></span></div>
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">8</span></span></div>
-            <div class="calendar__day">
-              <span class="calendar__date"><span class="calendar__num">9</span></span>
-              <span class="delivery delivery--done"><span>✓ 플래너 네이비</span><b class="bold">60</b></span>
-            </div>
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">10</span></span></div>
-            <div class="calendar__day">
-              <span class="calendar__date"><span class="calendar__num">11</span></span>
-              <span class="delivery delivery--done"><span>✓ 마스킹테이프</span><b class="bold">50</b></span>
-            </div>
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">12</span></span></div>
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num is-danger">13</span></span></div>
-          </div>
-          <div class="calendar__week">
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">14</span></span></div>
-            <div class="calendar__day">
-              <span class="calendar__date"><span class="calendar__num">15</span></span>
-              <span class="delivery delivery--done"><span>✓ 형광펜</span><b class="bold">30</b></span>
-            </div>
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">16</span></span></div>
-            <div class="calendar__day">
-              <span class="calendar__date"><span class="calendar__num">17</span></span>
-              <span class="delivery delivery--problem"><span>부분 플래너 크림</span><b class="bold">40</b></span>
-            </div>
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">18</span></span></div>
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num">19</span></span></div>
-            <div class="calendar__day"><span class="calendar__date"><span class="calendar__num is-danger">20</span></span></div>
-          </div>
-          <div class="calendar__week">
-            <div class="calendar__day calendar__day--tall">
-              <span class="calendar__date"><span class="calendar__num">21</span></span>
-              <span class="delivery delivery--problem"><span>지연 스티커 팩</span><b class="bold">40</b></span>
-            </div>
-            <div class="calendar__day calendar__day--tall">
-              <span class="calendar__date"><span class="calendar__num">22</span></span>
-              <span class="delivery delivery--done"><span>✓ 젤펜 블랙</span><b class="bold">60</b></span>
-            </div>
-            <div class="calendar__day calendar__day--tall">
-              <span class="calendar__date"><span class="calendar__num calendar__num--today">23</span><span class="dim small">2건 · <b class="bold ink">50</b></span></span>
-              <span class="delivery"><span>형광펜</span><b class="bold">20</b></span>
-              <span class="delivery"><span>노트 A5</span><b class="bold">30</b></span>
-            </div>
-            <div class="calendar__day calendar__day--tall calendar__day--picked">
-              <span class="calendar__date"><span class="calendar__num">24</span><span class="dim small">3건 · <b class="bold ink">100</b></span></span>
-              <span class="delivery"><span>플래너 네이비</span><b class="bold">30</b></span>
-              <span class="delivery"><span>플래너 크림</span><b class="bold">20</b></span>
-              <span class="delivery"><span>젤펜 블랙</span><b class="bold">50</b></span>
-            </div>
-            <div class="calendar__day calendar__day--tall">
-              <span class="calendar__date"><span class="calendar__num is-danger">25</span></span>
-              <span class="is-danger small">성탄절 · 입고 없음</span>
-            </div>
-            <div class="calendar__day calendar__day--tall">
-              <span class="calendar__date"><span class="calendar__num">26</span></span>
-              <span class="delivery"><span>스티커 팩</span><b class="bold">40</b></span>
-            </div>
-            <div class="calendar__day calendar__day--tall"><span class="calendar__date"><span class="calendar__num is-danger">27</span></span></div>
-          </div>
-          <div class="day-detail">
-            <div class="row-between">
-              <span class="day-detail__title">내일 12월 24일 목요일 <small>입고 3건 · 100개</small></span>
-              <span class="btn-row">
-                <button class="btn btn--small btn--primary" type="button">입고 검수 준비</button>
-              </span>
-            </div>
-            <div class="day-detail__list">
-              <div class="arrival">
-                <b class="arrival__time">10:00</b>
-                <div class="arrival__info"><span class="arrival__name">2027 데스크 플래너 · 네이비</span><span class="caption caption--dark">이천 물류센터 · 도크 A · 기다리는 주문 5건</span></div>
-                <b class="arrival__count">30</b>
-              </div>
-              <div class="arrival">
-                <b class="arrival__time">10:00</b>
-                <div class="arrival__info"><span class="arrival__name">2027 데스크 플래너 · 크림</span><span class="caption caption--dark">이천 물류센터 · 도크 A · 기다리는 주문 3건</span></div>
-                <b class="arrival__count">20</b>
-              </div>
-              <div class="arrival">
-                <b class="arrival__time">15:00</b>
-                <div class="arrival__info"><span class="arrival__name">젤펜 0.5 · 블랙 10입</span><span class="caption caption--dark">이천 물류센터 · 도크 B · 재고 11개 남음</span></div>
-                <b class="arrival__count">50</b>
-              </div>
-            </div>
-          </div>
-          <div class="calendar__week">
-            <div class="calendar__day calendar__day--tall"><span class="calendar__date"><span class="calendar__num">28</span></span></div>
-            <div class="calendar__day calendar__day--tall">
-              <span class="calendar__date"><span class="calendar__num">29</span></span>
-              <span class="delivery"><span>노트 세트</span><b class="bold">100</b></span>
-            </div>
-            <div class="calendar__day calendar__day--tall">
-              <span class="calendar__date"><span class="calendar__num">30</span></span>
-              <span class="delivery"><span>3색 볼펜</span><b class="bold">200</b></span>
-            </div>
-            <div class="calendar__day calendar__day--tall"><span class="calendar__date"><span class="calendar__num">31</span></span><span class="calendar__memo">연말 재고 실사</span></div>
-            <div class="calendar__day calendar__day--tall calendar__day--other"><span class="calendar__date"><span class="calendar__num muted">1</span></span></div>
-            <div class="calendar__day calendar__day--tall calendar__day--other"><span class="calendar__date"><span class="calendar__num muted">2</span></span></div>
-            <div class="calendar__day calendar__day--tall calendar__day--other"><span class="calendar__date"><span class="calendar__num muted">3</span></span></div>
-          </div>
+          <!-- 아래 내용은 js/inbound-month.js 에서 그립니다 -->
+          <div data-month></div>
         </section>
       </main>
     </div>
   </div>
 
+  <script src="../../js/dates.js"></script>
   <script src="../../js/layout.js"></script>
   <script src="../../js/tabs.js"></script>
   <script src="../../js/form.js"></script>
+  <script src="../../js/data.js"></script>
+  <script src="../../js/inbound-data.js"></script>
+  <script src="../../js/inbound-month.js"></script>
 </body>
 </html>

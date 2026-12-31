@@ -47,6 +47,8 @@
     ],
   };
 
+  const YEAR = Dates.inMonth(-1, 1).getFullYear();   /* 마감 중인 회계연도, 2019년이 제 1기 */
+
   const USERS = {
     logistics: { initial: '김', name: '김담당', team: '발주팀 · 이천센터' },
     accounting: { initial: '이', name: '이회계', team: '회계팀' },
@@ -92,7 +94,7 @@
   document.querySelector('[data-topbar]').innerHTML = `
     <span class="breadcrumb">${now ? `${menu.name} <span class="breadcrumb__slash">/</span> <b>${now.name}</b>` : `<b>${menu.name}</b>`}</span>
     <div class="topbar__tools">
-      ${current === 'accounting' ? '<span class="company">(주)예시문구 · 제 8기 2026</span>' : ''}
+      ${current === 'accounting' ? `<span class="company">(주)예시문구 · 제 ${YEAR - 2018}기 ${YEAR}</span>` : ''}
       <label class="search">
         <img src="${ROOT}assets/icons/search.svg" width="15" height="15" alt="">
         <input type="search" aria-label="통합 검색" placeholder="${current === 'accounting' ? '전표번호, 거래처 검색' : '주문번호, 상품 검색'}">
