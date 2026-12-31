@@ -7,7 +7,7 @@ Lako는 독일어 **La**ger(창고)와 **Ko**nto(계좌)를 합친 이름입니�
 
 **[웹에서 직접 보기](여기에-웹-주소)** 
 <br>
-**[Figma에서 전체 화면 보기](https://www.figma.com/design/7n5waqStwsmqj92ejDt1aa/Lako)**
+**[Figma](https://www.figma.com/design/7n5waqStwsmqj92ejDt1aa/Lako)**
 
 ![Lako 대시보드](docs/images/dashboard.png)
 
