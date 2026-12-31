@@ -21,6 +21,6 @@
         localStorage.removeItem(KEY);
       }
     } catch (err) { /* 저장이 막힌 브라우저 */ }
-    location.href = 'dashboard.html';
+    location.href = 'pages/dashboard.html';
   });
 })();
