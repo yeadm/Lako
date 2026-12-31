@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>발주 전 재고 검증 · Lako</title>
-  <link rel="icon" href="../assets/logo-mark.svg">
+  <link rel="icon" href="../../assets/logo-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../../css/style.css">
 </head>
 <body data-menu="fulfillment" data-page="stock-check">
   <div class="frame">
@@ -36,7 +36,7 @@
             <div class="card__head">
               <span>검증한 주문</span>
               <span class="card__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.5 11h-11z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+                <img src="../../assets/icons/bag.svg" width="18" height="18" alt="">
               </span>
             </div>
             <p class="card__value">1,184<small> 건</small></p>
@@ -45,7 +45,7 @@
             <div class="card__head">
               <span>자동으로 통과</span>
               <span class="card__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+                <img src="../../assets/icons/check.svg" width="18" height="18" alt="">
               </span>
             </div>
             <p class="card__value">1,147<small> 건 · 97%</small></p>
@@ -54,7 +54,7 @@
             <div class="card__head">
               <span>판단이 필요한 상품</span>
               <span class="card__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg>
+                <img src="../../assets/icons/alert.svg" width="18" height="18" alt="">
               </span>
             </div>
             <p class="card__value">7<small> 개 · 주문 37건</small></p>
@@ -63,7 +63,7 @@
             <div class="card__head">
               <span>물류센터 마감까지</span>
               <span class="card__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <img src="../../assets/icons/clock.svg" width="18" height="18" alt="">
               </span>
             </div>
             <p class="card__value">58<small> 분 · 14:00</small></p>
@@ -72,7 +72,7 @@
 
         <form class="filter" aria-label="검색 조건" role="search" data-filter-form>
           <label class="filter__search filter__search--long">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7079" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <img src="../../assets/icons/search.svg" width="15" height="15" alt="">
             <input type="search" placeholder="상품명, 옵션, 상품코드">
           </label>
           <select class="filter__select filter__select--narrow" aria-label="주문일 기간" data-period>
@@ -117,7 +117,7 @@
               </div>
               <div class="panel__tools">
                 <span class="caption">출고기한 임박 순</span>
-                <button class="square-button" type="button" aria-label="항목 설정"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#111318" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+                <button class="square-button" type="button" aria-label="항목 설정"><img src="../../assets/icons/settings.svg" width="15" height="15" alt=""></button>
               </div>
             </div>
             <div class="table-wrap">
@@ -236,9 +236,9 @@
     </div>
   </div>
 
-  <script src="../js/layout.js"></script>
-  <script src="../js/tabs.js"></script>
-  <script src="../js/form.js"></script>
-  <script src="../js/stock-check.js"></script>
+  <script src="../../js/layout.js"></script>
+  <script src="../../js/tabs.js"></script>
+  <script src="../../js/form.js"></script>
+  <script src="../../js/stock-check.js"></script>
 </body>
 </html>

@@ -45,7 +45,7 @@
         ${COSTS.map(([label, key]) => `<div class="fact"><span>${label}</span><b class="${loss && key === 'shipping' ? 'is-danger' : ''}">${rate(c[key], c.sales)}<small>평균 ${rate(total(key), total('sales'))}</small></b></div>`).join('')}
       </div>
       <div class="notice"><b>${loss ? '손실 원인' : '손익 분석'}</b><p>${c.note}</p></div>
-      <div class="btn-row"><a class="btn" href="orders.html">출고 내역</a><a class="btn btn--primary" href="settlement.html">정산 내역</a></div>`;
+      <div class="btn-row"><a class="btn" href="../orders/orders.html">출고 내역</a><a class="btn btn--primary" href="settlement.html">정산 내역</a></div>`;
   }
 
   rows.forEach((row, i) => {

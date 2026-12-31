@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>입고 일정(주) · Lako</title>
-  <link rel="icon" href="../assets/logo-mark.svg">
+  <link rel="icon" href="../../assets/logo-mark.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../../css/style.css">
 </head>
 <body data-menu="inventory" data-page="inbound">
   <div class="frame">
@@ -36,7 +36,7 @@
             <div class="card__head">
               <span>이번 주 입고</span>
               <span class="card__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13l5 5v5H3z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+                <img src="../../assets/icons/truck.svg" width="18" height="18" alt="">
               </span>
             </div>
             <p class="card__value" data-sum-week></p>
@@ -45,7 +45,7 @@
             <div class="card__head">
               <span>입고 완료</span>
               <span class="card__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg>
+                <img src="../../assets/icons/check.svg" width="18" height="18" alt="">
               </span>
             </div>
             <p class="card__value" data-sum-done></p>
@@ -54,7 +54,7 @@
             <div class="card__head">
               <span>지연 · 부분 입고</span>
               <span class="card__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>
+                <img src="../../assets/icons/warning.svg" width="18" height="18" alt="">
               </span>
             </div>
             <p class="card__value" data-sum-problem></p>
@@ -63,7 +63,7 @@
             <div class="card__head">
               <span>오늘 남은 입고</span>
               <span class="card__icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <img src="../../assets/icons/clock.svg" width="18" height="18" alt="">
               </span>
             </div>
             <p class="card__value" data-sum-today></p>
@@ -87,7 +87,7 @@
           </div>
           <div class="week-filter__row">
             <label class="filter__search">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7079" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+              <img src="../../assets/icons/search.svg" width="15" height="15" alt="">
               <input type="search" aria-label="제품 이름이나 코드 찾기" placeholder="제품 이름이나 코드로 찾기 (예: DP27-NV)" data-word>
             </label>
             <label class="week-filter__label">창고
@@ -137,9 +137,9 @@
     </div>
   </div>
 
-  <script src="../js/layout.js"></script>
-  <script src="../js/tabs.js"></script>
-  <script src="../js/form.js"></script>
-  <script src="../js/inbound-week.js"></script>
+  <script src="../../js/layout.js"></script>
+  <script src="../../js/tabs.js"></script>
+  <script src="../../js/form.js"></script>
+  <script src="../../js/inbound-week.js"></script>
 </body>
 </html>
