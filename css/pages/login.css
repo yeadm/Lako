@@ -1,0 +1,34 @@
+/* ==========================================================
+   Lako 로그인
+   index.html
+   ========================================================== */
+
+/* 로그인 */
+.login {
+  display: flex; flex-wrap: wrap;
+  min-height: calc(100vh - 40px);
+  overflow: hidden;
+  background: var(--white);
+  border-radius: var(--radius-frame);
+}
+.login__brand {
+  position: relative; overflow: hidden;
+  flex: 1 1 560px; min-height: 480px; padding: 56px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--ink); color: var(--white);
+}
+.login__shape { position: absolute; top: 150px; right: -150px; color: var(--lime); }
+.login__logo { position: relative; display: flex; align-items: center; gap: 17px; color: var(--lime); }
+.login__copy { position: relative; }
+.login__copy strong { display: block; font-size: 52px; font-weight: 600; line-height: 1.25; letter-spacing: -.03em; }
+.login__copy p { margin-top: 14px; font-size: 17px; color: #D5D8DE; }
+.login__main { flex: 1 1 480px; padding: 56px; display: flex; align-items: center; justify-content: center; }
+.login__form { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 28px; }
+.login__form h1 { font-size: 30px; font-weight: 600; letter-spacing: -.02em; }
+.login__desc { margin-top: 8px; font-size: 14px; color: var(--gray-700); }
+.login__fields { display: flex; flex-direction: column; gap: 16px; }
+.login__actions { display: flex; flex-direction: column; gap: 14px; }
+.login__actions .btn { height: 52px; font-size: 15px; }
+.login__actions .text-button { font-size: 14px; text-decoration: none; }
+.check { min-height: 24px; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--gray-700); }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--blue); }

@@ -1,0 +1,30 @@
+/* ==========================================================
+   Lako 발주관리
+   pages/fulfillment
+   ========================================================== */
+
+/* 발주관리: 여러 줄을 골랐을 때 */
+.columns__main--single { display: block; }
+.square-button { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--gray-300); border-radius: 10px; background: var(--white); }
+.bulk {
+  margin: 4px 14px 14px; padding: 10px 10px 10px 18px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  border-radius: 16px; background: var(--ink); color: var(--white);
+  box-shadow: 0 8px 20px rgba(17, 19, 24, .16);
+  font-size: 13px;
+}
+.bulk b { font-weight: 600; }
+.bulk__button { height: 36px; padding: 0 14px; border: 1px solid #3A3D44; border-radius: var(--radius-pill); background: none; color: var(--white); font-size: 12px; white-space: nowrap; }
+.bulk__button--main { border-color: var(--blue); background: var(--blue); font-weight: 500; }
+
+/* 재고 검증: 재고 배분 */
+.supply { height: 8px; overflow: hidden; display: flex; gap: 3px; border-radius: var(--radius-pill); background: var(--gray-100); }
+.supply__have { width: 58%; border-radius: var(--radius-pill); background: var(--blue); }
+.supply__short { width: 42%; border-radius: var(--radius-pill); background: #F9C5C1; }
+.link-button { min-height: 24px; padding: 0; border: none; background: none; color: var(--blue); font-size: 12px; font-weight: 500; white-space: nowrap; }
+.allocation__head { min-height: 24px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+.allocation { padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-radius: var(--radius-box); background: var(--gray-50); font-size: 13px; white-space: nowrap; }
+.allocation__state { min-height: 24px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--gray-600); }
+.allocation__amount { display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--blue); }
+.allocation__amount.is-zero { color: var(--gray-600); }
+.allocation__amount input { width: 52px; height: 36px; padding: 0 10px; border: 1px solid var(--gray-400); border-radius: 10px; color: inherit; font-size: 14px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }

@@ -1,0 +1,142 @@
+/* ==========================================================
+   Lako 재고관리
+   pages/inventory
+   ========================================================== */
+
+/* 입고 일정(월) */
+.calendar { overflow: hidden; border: 1px solid var(--gray-300); border-radius: var(--radius-panel); }
+.calendar__weekdays, .calendar__week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.calendar__weekdays { padding: 12px 0; font-size: 13px; text-align: center; color: var(--gray-700); }
+.calendar__day { min-height: 76px; padding: 9px 9px 10px; display: flex; flex-direction: column; gap: 5px; border-top: 1px solid var(--gray-300); }
+.calendar__day + .calendar__day { border-left: 1px solid var(--gray-200); }
+.calendar__day--tall { min-height: 136px; }
+.calendar__day--other { background: #FAFBFC; }
+.calendar__day--picked { background: var(--blue-tint); box-shadow: inset 0 0 0 2px var(--blue); }
+.calendar__date { min-height: 26px; display: flex; align-items: center; justify-content: space-between; }
+.calendar__num { font-size: 15px; font-weight: 600; }
+.calendar__num--today { width: 28px; height: 28px; display: grid; place-items: center; border-radius: var(--radius-pill); background: var(--blue); color: var(--white); }
+.calendar__memo { padding: 4px 8px; border: 1px solid var(--gray-400); border-radius: 8px; font-size: 13px; color: var(--gray-700); }
+.delivery { padding: 5px 8px; display: flex; justify-content: space-between; gap: 6px; border-radius: 8px; background: var(--sky); color: var(--blue-dark); font-size: 13px; white-space: nowrap; }
+.delivery--done { background: #F1F3F6; color: var(--gray-700); }
+.delivery--problem { background: var(--red-tint); color: var(--red); }
+.day-detail { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; border-top: 2px solid var(--blue); background: var(--blue-tint); }
+.day-detail__title { font-size: 16px; font-weight: 600; }
+.day-detail__title small { font-size: 14px; font-weight: 400; color: var(--gray-700); }
+.day-detail__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.arrival { padding: 12px 14px; display: flex; align-items: center; gap: 12px; border: 1px solid #DDE5F7; border-radius: var(--radius-box); background: var(--white); }
+.arrival__time { font-size: 16px; font-weight: 600; color: var(--blue-dark); }
+.arrival__info { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.arrival__name { font-size: 14px; font-weight: 500; }
+.arrival__count { font-size: 18px; font-weight: 600; }
+
+/* 입고 일정(재고 예상) */
+.board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 14px; }
+.board__column { padding: 16px 12px 12px; display: flex; flex-direction: column; gap: 10px; border-radius: var(--radius-panel); background: var(--gray-50); }
+.board__head { padding: 0 4px 4px; display: flex; flex-direction: column; gap: 3px; }
+.board__title { font-size: 17px; font-weight: 600; }
+.board__count { padding: 3px 11px; font-size: 13px; font-weight: 600; }
+.forecast { padding: 14px; display: flex; flex-direction: column; gap: 12px; border: 1px solid #DDE1E7; border-radius: 18px; background: var(--white); }
+.forecast__name { display: flex; flex-direction: column; gap: 1px; }
+.forecast__title { font-size: 15px; font-weight: 500; }
+b.forecast__title { font-weight: 600; }
+.counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.count { padding: 9px 6px; display: flex; flex-direction: column; align-items: center; gap: 1px; border-radius: var(--radius-menu); background: var(--gray-50); font-size: 12px; }
+.count b { font-size: 18px; font-weight: 600; white-space: nowrap; }
+.count--blue { background: var(--sky); color: var(--blue-dark); }
+.count--red { background: var(--red-tint); color: var(--red); }
+
+/* 입고 일정(도입 초반) */
+.collecting { padding: 22px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; border: 1px solid #C9D8FF; border-radius: var(--radius-panel); background: #F0F5FF; }
+.collecting__main { display: flex; flex-direction: column; gap: 18px; }
+.collecting__title { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+.collecting__text { font-size: 14px; line-height: 1.6; color: var(--gray-700); word-break: keep-all; }
+.collecting__text--small { font-size: 13px; }
+.collecting__side { padding: 18px; display: flex; flex-direction: column; gap: 6px; border-radius: 16px; background: var(--white); }
+.collecting__action { margin-top: auto; padding-top: 8px; display: flex; }
+.weeks { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
+.weeks__item { height: 12px; border-radius: 6px; background: var(--white); box-shadow: inset 0 0 0 1px #C9D3EC; }
+.weeks__item.is-done { background: var(--blue); box-shadow: none; }
+.milestones { position: relative; height: 42px; }
+.milestone { position: absolute; left: 0; display: flex; flex-direction: column; gap: 1px; }
+.milestone--4 { left: 30%; }
+.milestone--10 { left: auto; right: 0; text-align: right; }
+.milestone__title { font-size: 14px; font-weight: 600; white-space: nowrap; }
+
+/* 입고 일정(주) */
+.week-filter { padding: 12px; display: flex; flex-direction: column; gap: 10px; border-radius: 20px; background: var(--gray-50); }
+.week-filter__row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.week-filter__row:first-child { gap: 10px; }
+.week-filter__nav { display: flex; align-items: center; gap: 10px; }
+.week-filter__nav b { min-width: 142px; font-size: 17px; font-weight: 600; text-align: center; }
+.week-filter__today { height: 42px; padding: 0 14px; border: none; border-radius: var(--radius-menu); background: var(--white); font-size: 13px; }
+.week-filter__label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--gray-700); }
+.week-filter__label .filter__select { min-width: 150px; font-weight: 500; }
+.week { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.week__day { min-height: 300px; padding: 14px 10px 10px; display: flex; flex-direction: column; gap: 10px; border-radius: 20px; background: var(--gray-50); }
+.week__day.is-today { background: #F0F5FF; box-shadow: inset 0 0 0 2px var(--blue); }
+.week__head { padding: 0 4px; display: flex; align-items: flex-end; justify-content: space-between; font-size: 13px; color: var(--gray-700); }
+.week__date { display: flex; flex-direction: column; }
+.week__date b { font-size: 24px; font-weight: 600; line-height: 1.2; color: var(--ink); }
+.is-today .week__date { color: var(--blue-dark); }
+.is-holiday .week__date, .is-holiday .week__date b { color: var(--red); }
+.week__sum { padding-bottom: 3px; }
+.week__empty { flex: 1; display: grid; place-items: center; font-size: 13px; text-align: center; color: var(--gray-700); }
+.inbound { padding: 13px; display: flex; flex-direction: column; gap: 9px; border: 1px solid #DDE1E7; border-radius: 16px; background: var(--white); }
+.inbound--problem { border-color: #F3C9C5; }
+.inbound__head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.inbound__head b { font-size: 16px; font-weight: 600; color: var(--blue-dark); }
+.inbound--done .inbound__head b { color: var(--gray-700); }
+.inbound--problem .inbound__head b { color: var(--red); }
+.inbound .badge, .result .badge, .todo .badge { padding: 3px 9px; }
+.inbound__name { display: flex; flex-direction: column; gap: 1px; font-size: 14px; font-weight: 500; line-height: 1.4; }
+.inbound__name small { font-size: 13px; font-weight: 400; line-height: normal; color: var(--gray-700); }
+.inbound__count { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 12px; white-space: nowrap; color: var(--gray-700); }
+.inbound__count b { font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+.inbound__count small { font-size: 13px; font-weight: 400; color: var(--gray-700); }
+.inbound__memo { padding-top: 8px; border-top: 1px solid var(--gray-200); font-size: 12px; color: var(--gray-700); }
+.inbound--problem .inbound__memo { color: var(--red); }
+.results { display: flex; flex-direction: column; gap: 14px; }
+.results__title { font-size: 18px; font-weight: 600; }
+.results__title small { font-size: 14px; font-weight: 400; color: var(--gray-700); }
+.result { overflow: hidden; display: grid; grid-template-columns: 300px minmax(0, 1fr); border: 1px solid var(--gray-300); border-radius: var(--radius-panel); }
+.result__product { padding: 18px; display: flex; flex-direction: column; gap: 14px; border-right: 1px solid var(--gray-200); }
+.result__name { font-size: 16px; font-weight: 600; }
+.result__name small { display: block; margin-top: 1px; font-size: 13px; font-weight: 400; color: var(--gray-700); }
+.result__next { padding: 14px 16px; display: flex; flex-direction: column; gap: 3px; border-radius: 16px; background: var(--sky); font-size: 13px; color: var(--blue-dark); }
+.result__next b { font-size: 24px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; }
+.result__next span:last-child { font-size: 14px; font-weight: 500; color: var(--ink); }
+.result__next--stock { background: var(--gray-50); color: var(--gray-700); }
+.result__next--none { background: var(--red-tint); color: var(--red); }
+.result__stock { padding: 0 4px; display: flex; align-items: baseline; justify-content: space-between; font-size: 13px; color: var(--gray-700); }
+.result__stock b { margin-left: 6px; font-size: 18px; font-weight: 600; color: var(--ink); }
+.result__stock b.is-danger { color: var(--red); }
+.result__list { display: flex; flex-direction: column; }
+.result__list td { font-size: 14px; }
+.result__list td b { font-size: 15px; font-weight: 600; }
+.result__list td.num b { font-size: 17px; }
+.result__list td small, .result__list td small.is-danger { font-size: 13px; font-weight: 400; }
+.result__past { margin-top: auto; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--gray-200); font-size: 13px; color: var(--gray-700); }
+.result__past .text-button { min-height: 32px; color: var(--ink); }
+.result__empty { flex: 1; padding: 24px; display: grid; place-items: center; font-size: 14px; color: var(--gray-700); }
+.results__none { padding: 64px 20px; display: flex; flex-direction: column; gap: 6px; border: 1px solid var(--gray-300); border-radius: var(--radius-panel); text-align: center; font-size: 14px; color: var(--gray-700); }
+.results__none b { font-size: 16px; font-weight: 600; color: var(--ink); }
+.overview { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.overview__head { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--gray-200); }
+.todo { padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--gray-150); font-size: 14px; font-weight: 500; }
+.todo small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--gray-700); word-break: keep-all; }
+.mini-calendar { padding: 10px 16px 14px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px 0; font-size: 13px; text-align: center; }
+.mini-calendar__day { padding: 3px 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.mini-calendar__day::after { content: ''; width: 5px; height: 5px; border-radius: 9px; }
+.mini-calendar__day[data-dot="plan"]::after { background: var(--blue); }
+.mini-calendar__day[data-dot="done"]::after { background: #A9AFB9; }
+.mini-calendar__day[data-dot="problem"]::after { background: #C2362B; }
+.mini-calendar__day.is-week { background: var(--sky); }
+.mini-calendar__day.is-week:nth-child(7n + 1) { border-radius: 10px 0 0 10px; }
+.mini-calendar__day.is-week:nth-child(7n) { border-radius: 0 10px 10px 0; }
+.mini-calendar__day.is-today { color: var(--blue-dark); font-weight: 600; }
+.bars { height: 196px; padding: 12px 18px 18px; display: flex; align-items: flex-end; gap: 14px; }
+.bars__item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--gray-700); white-space: nowrap; }
+.bars__item > b { font-size: 13px; font-weight: 600; color: var(--ink); }
+.bars__stack { width: 100%; max-width: 44px; display: flex; flex-direction: column; gap: 2px; }
+.bars__plan, .bars__done { border-radius: 6px; background: var(--blue); }
+.bars__done { background: var(--gray-400); }
