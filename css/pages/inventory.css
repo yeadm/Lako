@@ -89,7 +89,7 @@ b.forecast__title { font-weight: 600; }
 .inbound--problem .inbound__head b { color: var(--red); }
 .inbound .badge, .result .badge, .todo .badge { padding: 3px 9px; }
 .inbound__name { display: flex; flex-direction: column; gap: 1px; font-size: 14px; font-weight: 500; line-height: 1.4; }
-.inbound__name small { font-size: 13px; font-weight: 400; line-height: normal; color: var(--gray-700); }
+.inbound__name small { font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--gray-700); }
 .inbound__count { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 12px; white-space: nowrap; color: var(--gray-700); }
 .inbound__count b { font-size: 22px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
 .inbound__count small { font-size: 13px; font-weight: 400; color: var(--gray-700); }

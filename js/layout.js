@@ -50,7 +50,7 @@
   const YEAR = Dates.inMonth(-1, 1).getFullYear();   /* 마감 중인 회계연도, 2019년이 제 1기 */
 
   const USERS = {
-    logistics: { initial: '김', name: '김담당', team: '발주팀 · 이천센터' },
+    logistics: { initial: '김', name: '김담당', team: 'SCM팀' },
     accounting: { initial: '이', name: '이회계', team: '회계팀' },
   };
 
