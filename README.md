@@ -5,7 +5,7 @@
 실무에서 겪은 불편함을 직접 개선해 보려고 기획하고 디자인한 UI/UX 포트폴리오입니다.
 Lako는 독일어 **La**ger(창고)와 **Ko**nto(계좌)를 합친 이름입니다.
 
-**[웹에서 직접 보기](여기에-웹-주소)** 
+**[WEB](https://lako-beta.vercel.app)** 
 <br>
 **[Figma](https://www.figma.com/design/7n5waqStwsmqj92ejDt1aa/Lako)**
 
